@@ -34,6 +34,12 @@
 % Flash, so it plays only in viewers that still run it; elsewhere the poster
 % stays up.
 \usepackage{media9}
+% Some media9 releases end the plain play-button fill before its circular
+% cutout, leaving "(0,0) circle (0.4);" to be typeset in TikZ's nullfont.
+% Keep both subpaths in the same fill. Already-correct releases need no patch.
+\makeatletter
+\patchcmd{\g@mix@pbtn@plain@tl}{,0.5);}{,0.5)}{}{}
+\makeatother
 % \Pmovie{width}{height}{poster}{mp4}: sizes as fractions of the page.
 \newcommand{\Pmovie}[4]{%
   \includemedia[width=#1\paperwidth,height=#2\paperheight,passcontext,transparent,
