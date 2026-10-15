@@ -26,7 +26,7 @@ PDFTOPPM = Path("/scratch/mh7373/.pixi/envs/texlive-core/bin/pdftoppm")
 BUILD = ROOT / "build"
 REF = ROOT / "reference" / "clicks"
 SPEC = ROOT / "reference" / "spec"
-CLASS = r"\documentclass[9pt,professionalfont,t,aspectratio=169]{beamer}"
+CLASS = r"\RequirePackage{fix-cm}\documentclass[9pt,t,aspectratio=169]{beamer}"
 
 
 def tectonic(main: Path, outdir: Path) -> subprocess.CompletedProcess:

@@ -16,7 +16,7 @@
 %% International License (https://creativecommons.org/licenses/by-sa/4.0/).
 %% ---------------------------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerfontthememetropolis}[2017/01/23 Metropolis font theme]
+\ProvidesPackage{theme/beamerfontthememetropolis}[2017/01/23 Metropolis font theme]
 \RequirePackage{etoolbox}
 \RequirePackage{ifxetex}
 \RequirePackage{ifluatex}
@@ -68,9 +68,8 @@
                    BoldItalicFont={Fira Sans Italic OT}]%
                   {Fira Sans Light OT}%
     }{%
-      \PackageWarning{beamerthememetropolis}{%
-        Could not find Fira Sans fonts%
-      }
+      % Use the deck's scalable Latin Modern fallback when Fira is absent.
+      \renewcommand{\sfdefault}{lmss}
     }
   }
   \iffontsavailable{Fira Mono, Fira Mono Bold}{%
@@ -79,18 +78,12 @@
     \iffontsavailable{Fira Mono OT, Fira Mono Bold OT}{%
       \setmonofont[BoldFont={Fira Mono Medium OT}]{Fira Mono OT}%
     }{%
-      \PackageWarning{beamerthememetropolis}{%
-        Could not find Fira Mono fonts%
-      }
+      \renewcommand{\ttdefault}{lmtt}
     }
   }
-  \AtBeginEnvironment{tabular}{%
-    \addfontfeature{Numbers={Monospaced}}%
-  }
 }{%
-  \PackageWarning{beamerthememetropolis}{%
-    You need to compile with XeLaTeX or LuaLaTeX to use the Fira fonts%
-  }
+  % pdfLaTeX uses the deck's Latin Modern fonts; Fira needs a Unicode engine.
+  \RequirePackage{lmodern}
 }
 \setbeamerfont{title}{size=\Large,%
                       series=\bfseries}

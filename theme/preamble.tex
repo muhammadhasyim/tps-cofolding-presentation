@@ -13,16 +13,20 @@
 \usepackage{xcolor}
 \usepackage{relsize}
 \usepackage[beamer]{hf-tikz}
+% Load scalable text/math fonts before bm caches the bold math families.
+\usepackage{lmodern}
+\usefonttheme{professionalfonts}
 \usepackage{bm}
 \usepackage[T1]{fontenc}
 \usepackage{mathtools}
 \usepackage{pgfplots,tikz}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{matrix,positioning,arrows,arrows.meta,fit,calc,shadows,fadings}
+% Load the bundled font theme explicitly before a system Metropolis can select it.
+\usepackage{theme/beamerfontthememetropolis}
 \usetheme[progressbar=frametitle]{metropolis}
 \usepackage{appendixnumberbeamer}
 \usepackage{booktabs}
-\usepackage{lmodern}
 \usepackage{xspace}
 \usepackage{graphicx}
 % Videos are embedded in the PDF with media9 (VPlayer.swf), as in the earlier
@@ -48,6 +52,14 @@
 
 \graphicspath{{figures/}{figures/pptx/}}
 \setbeamertemplate{navigation symbols}{}
+% Beamer translates these bookmark labels; supply plain PDF strings.
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+% Leave room for Beamer's plain-frame top/bottom skips.
+\makeatletter
+\expandafter\patchcmd\csname beamer@@tmpl@title page\endcsname{[\paperheight]}{[\textheight]}{}{%
+  \PackageError{presentation}{Could not adjust title-page height}{}%
+}
+\makeatother
 
 \setbeamercolor{block title}{fg=Medalist,bg=white}
 \setbeamercolor{block body}{fg=black,bg=white}
@@ -101,7 +113,8 @@
 \NewDocumentCommand{\Prect}{D<>{1-} m m m m O{pptgroup}}{%
   \begin{textblock}{\fpeval{#4-#2}}(#2,#3)%
     \visible<#1>{%
-      \tikz\path[#6] (0,0) rectangle (\fpeval{#4-#2}\paperwidth,-\fpeval{#5-#3}\paperheight);}%
+      % Stroke width extends outside the rectangle; keep the intended box width.
+      \makebox[\linewidth][l]{\tikz\path[#6] (0,0) rectangle (\fpeval{#4-#2}\paperwidth,-\fpeval{#5-#3}\paperheight);}}%
   \end{textblock}}
 
 % \Pdraw<overlay>{tikz commands}: TikZ in page-fraction coordinates, (0,0) the
