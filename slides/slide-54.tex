@@ -1,0 +1,121 @@
+% Cofolding-specific methods, checked against tps-cofolding @ 41997b436550.
+% See reference/spec/cofolding-acceptance.md for implementation citations.
+% Both plots show schematic terminal double wells.
+% Twelve states: OPES 1-7, replica exchange 8-11, tempering ladder 12.
+% OPES states 2-4 show successive kernel deposits and the updated log-density bias.
+% The completed OPES column stays fixed on 7-12.
+\providecolor{eqCrimson}{RGB}{191,0,64}
+\definecolor{methodTeal}{HTML}{1B6B7A}
+\definecolor{methodGold}{HTML}{BD8820}
+% Match the rung colors and ordering on the following composite slide.
+\definecolor{methodGreen}{HTML}{4F9A6A}
+\definecolor{methodOrange}{HTML}{E08A1E}
+\input{figures/intro/opes/buildup.tex}
+\begin{frame}[t]{Biasing and Replica Exchange in a Cofolding Model}
+
+\Pdraw{\draw[black!16,line width=0.5pt] (0.500,0.140) -- (0.500,0.890);}
+\Pbox{0.030}{0.140}{0.480}{0.195}{\pptpt{21}\textbf{OPES: bias the endpoint}}
+\Pbox<8->{0.525}{0.140}{0.980}{0.195}{\pptpt{21}\textbf{Replica exchange: swap paths}}
+
+% A double well in the negative-log terminal marginal, not a molecular energy.
+% Bias learning is calculated from illustrative KDE snapshots, then f_0+b is
+% plotted from the same final bias (with an arbitrary landscape zero).
+\Pdraw{%
+  \draw[black!45,-{Stealth[length=3pt]}] (0.075,0.415) -- (0.465,0.415);
+  \draw[black!45,-{Stealth[length=3pt]}] (0.075,0.415) -- (0.075,0.250);
+  \draw[methodTeal,line width=1.2pt] plot[domain=-1.45:1.45,samples=101]
+    ({0.270+0.117*\x},{0.403-0.120*(\x*\x-1)^2});
+  \node[font=\pptpt{12},methodTeal,anchor=south west] at (0.075,0.235)
+    {Terminal landscape: $f_0(s)=-\log p_0(s)$};
+  \node[font=\pptpt{12},anchor=north] at (0.270,0.425) {terminal CV $s$};}
+% Successive deposits: the density accumulates kernels; OPES updates its log bias.
+\Pdraw<2>{\OpesBiasEarly\OpesKernelsEarly}
+\Pdraw<3>{\OpesBiasMiddle\OpesKernelsMiddle}
+\Pdraw<4>{\OpesBiasLate\OpesKernelsLate}
+\Pdraw<2-4>{%
+  \node[font=\pptpt{12},eqCrimson,anchor=south east] at (0.460,0.235)
+    {bias $b_n(s)$};
+  \draw[black!35,-{Stealth[length=3pt]}] (0.075,0.690) -- (0.465,0.690);
+  \node[font=\pptpt{12},methodGold,anchor=south west] at (0.075,0.550)
+    {Accumulated kernels};}
+\Pbox<2>{0.335}{0.533}{0.465}{0.563}[r]{\pptpt{12}few samples}
+\Pbox<3>{0.335}{0.533}{0.465}{0.563}[r]{\pptpt{12}more samples}
+\Pbox<4>{0.335}{0.533}{0.465}{0.563}[r]{\pptpt{12}keep sampling}
+\Pbox<2-4>{0.035}{0.480}{0.475}{0.525}{\pptpt{16}%
+  \textbf{Sample} $\rightarrow$ update density $\rightarrow$ update bias.}
+\Pbox<2-4>{0.035}{0.745}{0.475}{0.795}[c]{\pptpt{16}%
+  $\circlearrowleft$\quad Repeat as new endpoints are sampled.}
+
+\Pdraw<5->{%
+  \OpesBiasedLandscape
+  \draw[eqCrimson!70,-{Stealth[length=3pt]},line width=0.7pt]
+    (0.270,0.295) -- (0.270,0.333);
+  \node[font=\pptpt{12},eqCrimson,anchor=west] at (0.280,0.330) {$+\,b(s)$};
+  \node[font=\pptpt{12},eqCrimson,anchor=south east] at (0.460,0.348)
+    {$f_0+b$};}
+
+\Pbox<1,5->{0.035}{0.480}{0.475}{0.525}{\pptpt{17}\textbf{Propose} a new path with the model.}
+\Pbox<5->{0.035}{0.535}{0.475}{0.595}[c]{\pptpt{19}$\pi_b(\mathcal X)\propto P_0(\mathcal X)\,e^{-b(s(x_L))}$}
+\Pbox<6->{0.035}{0.610}{0.475}{0.655}{\pptpt{16}\textbf{Model and proposal probabilities cancel:}}
+\Pbox<6->{0.035}{0.657}{0.475}{0.725}[c]{\pptpt{17}$\dfrac{P_0(\mathcal X')\,q(\mathcal X\mid\mathcal X')}{P_0(\mathcal X)\,q(\mathcal X'\mid\mathcal X)}=1$}
+
+% Use the same terminal landscape as OPES to keep the visual comparison direct.
+% The gold curve is illustrative: tempering need not simply rescale -log p_0.
+\Pdraw<8-11>{%
+  \draw[black!45,-{Stealth[length=3pt]}] (0.565,0.415) -- (0.955,0.415);
+  \draw[black!45,-{Stealth[length=3pt]}] (0.565,0.415) -- (0.565,0.250);
+  \draw[methodTeal,line width=1.2pt] plot[domain=-1.45:1.45,samples=101]
+    ({0.760+0.117*\x},{0.403-0.120*(\x*\x-1)^2});
+  \node[font=\pptpt{12},methodTeal,anchor=south west] at (0.565,0.235)
+    {base: $-\log p_0(s)$};
+  \node[font=\pptpt{12},anchor=north] at (0.760,0.425) {terminal CV $s$};}
+\Pdraw<9-11>{%
+  \draw[methodGold,line width=1.2pt] plot[domain=-1.45:1.45,samples=101]
+    ({0.760+0.117*\x},{0.403-0.036*(\x*\x-1)^2});
+  \node[font=\pptpt{12},methodGold,anchor=south east] at (0.955,0.235)
+    {tempered: $-\log p_r(s)$};}
+\Pbox<8>{0.530}{0.480}{0.970}{0.525}{\pptpt{17}\textbf{Run replicas} of the same model.}
+\Pbox<9-11>{0.530}{0.480}{0.970}{0.525}{\pptpt{17}\textbf{Vary noise $c_r$ / score $\gamma_r$.}}
+\Pbox<9-11>{0.530}{0.530}{0.970}{0.580}[c]{\pptpt{19}%
+  $\varepsilon_k^{(r)}\sim\mathcal N\!\left((c_r^2\gamma_r-1)d_k,\;c_r^2\tau_k^2 I\right)$}
+\Pbox<9-11>{0.530}{0.588}{0.970}{0.620}[c]{\pptpt{12}%
+  $d_k$: prefix direction;\quad $\tau_k$: base noise scale.}
+\Pbox<10-11>{0.530}{0.635}{0.970}{0.675}{\pptpt{17}\textbf{Exchange whole paths.}}
+\Pbox<10-11>{0.530}{0.685}{0.970}{0.735}[c]{\pptpt{19}%
+  $(\mathcal X_i,\mathcal X_j)\longrightarrow(\mathcal X_j,\mathcal X_i)$}
+
+% Last reveal: replace the pair and prose with a ladder of terminal landscapes.
+% This is schematic, not an exact marginal scaling law. Keep the swap rule.
+\Pbox<12->{0.530}{0.200}{0.975}{0.240}{\pptpt{17}\textbf{A ladder of tempered distributions}}
+\Pdraw<12->{%
+  \node[font=\pptpt{11},anchor=south east] at (0.940,0.247)
+    {$-\log p_r(s)$ vs.\ $s$};
+  \foreach \yy/\hh/\col/\lab in {
+    0.685/0.060/methodTeal/{base},
+    0.570/0.044/methodGreen/{rung 1},
+    0.455/0.030/methodOrange/{rung 2},
+    0.340/0.016/eqCrimson/{rung $R{-}1$}}{%
+    \path[fill=\col!3,draw=\col!35,line width=0.5pt,rounded corners=3pt]
+      (0.530,\yy-0.085) rectangle (0.945,\yy+0.010);
+    \node[font=\pptpt{15},text=\col,anchor=west] at (0.542,\yy-0.030) {\lab};
+    \draw[black!20,line width=0.4pt] (0.675,\yy) -- (0.925,\yy);
+    \draw[\col,line width=1.1pt] plot[domain=-1.45:1.45,samples=81]
+      ({0.800+0.078*\x},{\yy-\hh*(\x*\x-1)^2});}
+  \foreach \yy in {0.340,0.455,0.570}{%
+    \draw[black!55,{Stealth[length=3pt]}-{Stealth[length=3pt]},line width=0.8pt]
+      (0.963,\yy-0.020) -- (0.963,\yy+0.060);}}
+\Pbox<12->{0.530}{0.710}{0.975}{0.750}[c]{\pptpt{14}Swap whole paths between neighbouring rungs.}
+
+% Both methods have a Metropolis decision; the right one has no OPES yet.
+\Pdraw<7->{\path[fill=eqCrimson!3,draw=eqCrimson!25,rounded corners=3pt]
+  (0.030,0.760) rectangle (0.480,0.890);}
+\Pbox<7->{0.040}{0.773}{0.470}{0.810}[c]{\pptpt{15}\textbf{Accept a local move}}
+\Pbox<7->{0.040}{0.815}{0.470}{0.875}[c]{\pptpt{21}\textcolor{eqCrimson}{$a_{\mathrm{OPES}}=\min\!\left\{1,e^{-[b(s')-b(s)]}\right\}$}}
+\Pdraw<11->{\path[fill=eqCrimson!3,draw=eqCrimson!25,rounded corners=3pt]
+  (0.525,0.760) rectangle (0.975,0.890);}
+\Pbox<11->{0.535}{0.773}{0.965}{0.810}[c]{\pptpt{15}\textbf{Accept using full-path probabilities}}
+\Pbox<11->{0.535}{0.815}{0.965}{0.885}[c]{\pptpt{19}\textcolor{eqCrimson}{$a_{\mathrm{ex}}=\min\!\left\{1,\frac{P_i(\mathcal X_j)\,P_j(\mathcal X_i)}{P_i(\mathcal X_i)\,P_j(\mathcal X_j)}\right\}$}}
+
+\Pbox{0.035}{0.920}{0.975}{0.960}{\pptpt{11}%
+  $\mathcal X$: denoising path and stored noise.\quad $b=V/(k_BT)$: dimensionless bias.\quad Landscapes are schematic.}
+\end{frame}

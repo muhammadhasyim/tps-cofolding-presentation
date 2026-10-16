@@ -1,0 +1,29 @@
+[
+  {
+    "name": "mirror-axon",
+    "source_page": "https://www.mirrorphysics.com/",
+    "asset_url": null,
+    "inline_selector": "svg[aria-label=\"Mirror Logo\"]",
+    "retrieved": "2026-10-16",
+    "svg_sha256": "ab70980ec6a1bc6ab6059e52acb8cd8b553453d89cd99fed348f69adab894027",
+    "conversion": "CairoSVG svg2pdf; original artwork, colors and aspect ratio preserved."
+  },
+  {
+    "name": "lambda",
+    "source_page": "https://lambda.ai/brand-guidelines",
+    "asset_url": "https://lambda.ai/hubfs/raw_assets/Lambda%20Marketing%20Website/147/js_client_assets/assets/logo-dark-D3dycUaW.svg",
+    "inline_selector": null,
+    "retrieved": "2026-10-16",
+    "svg_sha256": "5bc586ea0d5913023138fca2bf9353d2c1b5c60df9aecd934cedd0f300cd6353",
+    "conversion": "CairoSVG svg2pdf; original artwork, colors and aspect ratio preserved."
+  },
+  {
+    "name": "simons",
+    "source_page": "https://www.simonsfoundation.org/",
+    "asset_url": null,
+    "inline_selector": "symbol#sf-logo",
+    "retrieved": "2026-10-16",
+    "svg_sha256": "9a2d908225b4846b21f78928ad6589abf604fdde41c3fcb1145d874a13372d71",
+    "conversion": "Official inline symbol wrapped in standalone SVG; black currentColor rendered explicitly. CairoSVG svg2pdf; original paths and aspect ratio preserved."
+  }
+]

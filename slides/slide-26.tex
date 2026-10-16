@@ -1,27 +1,41 @@
-% Summary of the work (replaces pptx slide 29, the two-column outline design
-% whose right column was Future Directions). Plain Metropolis bullets, the
-% Cofolding Models picture pair kept on the left; no clicks.
+% Restore the figures-left / bullets-right summary layout.
+% One static closing slide, with compact acknowledgements below the bullets.
+% Official logo artwork and provenance: figures/intro/acknowledgements/.
 \begin{frame}[t]{In Summary .\ .\ .}
 
-% MAP2K1 basin map as drawn in the paper's target page (tools/make_summary_map.py); the old B0-B3 picture is gone
-\Pimg{0.025}{0.150}{0.345}{0.540}{results/summary_mek1_map}
-\Pimg{0.025}{0.565}{0.345}{0.895}{results/summary_mek1_inset}
+\Pbox{0.025}{0.125}{0.345}{0.165}[c]{\pptpt{16}\textbf{MAP2K1 + FZC}}
+\Pimg{0.025}{0.165}{0.345}{0.555}{results/summary_mek1_map}
+\Pbox{0.025}{0.565}{0.345}{0.605}[c]{\pptpt{16}\textbf{EF-Tu: open GDP-like form}}
+\Pimg{0.025}{0.610}{0.345}{0.930}[trim=1520bp 150bp 0 100bp,clip]{paper/targets/cryptic_k03}
 
-\Pbox{0.370}{0.170}{0.960}{0.880}{\pptpt{18}%
-  \begin{itemize}\setlength{\itemsep}{0.40em}
-    \item \textbf{Transition path sampling} turns a cofolding model into an MCMC
-      simulation, so existing enhanced-sampling tools (OPES, replica exchange) apply unchanged
-    \item \textbf{MAP2K1 + FZC:} two ligand poses; a terminal ring turns $61^\circ$ about its
-      ether bond ($\Delta F=2.5\,k_BT$), with no change in the protein
-    \item \textbf{Biased sampling explores more} (OPES Explore covers 46\% of the support
-      against 15\% for i.i.d.) \textbf{and converges more slowly}
-    \item \textbf{EF-Tu:} three basins along the GTP-to-GDP switch: the effector region
-      refolds first, then the G domain swings away (1.5\,\AA\ from 1TUI)
-    % \item \textbf{OF3p-ConforNet:} the same machinery transfers unchanged
-    %   (PF0708 membrane transporter)
-  \end{itemize}
-  \vspace{1.2em}
-  {\Pref \textbf{Hasyim, M.R.} \textit{in prep (2026);}
-  \href{https://muhammadhasyim.github.io/blog/tps-diffusion}{\color{blue}\underline{muhammadhasyim.github.io/blog/tps-diffusion}}}}
+\Pbox{0.350}{0.140}{0.960}{0.655}{\pptpt{22}%
+  \begin{itemize}\setlength{\itemsep}{0.35em}
+    \item \textbf{Probe cofolding models like molecular simulations.}
+      Transition path sampling opens their landscapes to enhanced sampling.
+    \item \textbf{Evaluations:} Can we probe memorization/generalization?
+      Map a landscape along the SuCOS score from
+      \href{https://github.com/plinder-org/runs-n-poses}{\mbox{\textit{Runs N' Poses}}}.
+    \item \textbf{Post-training:} Can we fine-tune a cofolding model into a
+      Boltzmann generator? \textbf{Ongoing:} MLFF + Boltz-2.
+  \end{itemize}}
+
+% Acknowledgements occupy the space beneath the bullets, without a new slide.
+% The three original vector logos retain their aspect ratios.
+\Pimg{0.380}{0.685}{0.540}{0.773}{intro/acknowledgements/simons}
+\Pimg{0.575}{0.705}{0.805}{0.773}{intro/acknowledgements/mirror-axon}
+\Pimg{0.830}{0.701}{0.960}{0.773}{intro/acknowledgements/lambda}
+
+\Pbox{0.365}{0.788}{0.555}{0.843}[c]{\pptpt{12}%
+  \href{https://wp.nyu.edu/sccpc/}{Simons Center, NYU}}
+\Pbox{0.565}{0.788}{0.815}{0.853}[c]{\pptpt{12}%
+  \href{https://www.mirrorphysics.com/}{Mirror Physics: Axon access}\\
+  to draft the initial code.}
+\Pbox{0.820}{0.788}{0.970}{0.853}[c]{\pptpt{12}%
+  \href{https://lambda.ai/research}{Compute Grant}\\
+  Small compute allocation.}
+
+\Pbox{0.365}{0.895}{0.960}{0.925}{\Pref
+  \textbf{Hasyim, M.R.} \textit{in prep (2026)}\quad
+  \href{https://muhammadhasyim.github.io/blog/tps-diffusion}{\color{blue}\underline{muhammadhasyim.github.io/blog/tps-diffusion}}}
 
 \end{frame}

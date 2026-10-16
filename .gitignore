@@ -6,6 +6,8 @@
 !/.gitignore
 !/presentation.tex
 !/presentation.pdf
+!/presentation-short.tex
+!/presentation-short.pdf
 !/jobtalk_allostery.pptx
 !/PORTING.md
 !/theme/

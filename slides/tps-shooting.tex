@@ -1,0 +1,91 @@
+% Editable four-step forward-shooting schematic. All paths, markers, arrows,
+% labels and step badges are native TikZ; only the PyMOL ribbons are raster.
+% A/B are schematic endpoint regions. Acceptance is stated generally so this
+% also applies to the unconstrained cofolding path law used in this talk.
+\definecolor{tpsInk}{HTML}{263C3F}
+\definecolor{tpsTeal}{HTML}{397C80}
+\definecolor{tpsGold}{HTML}{BA8B23}
+\definecolor{tpsGhost}{HTML}{C0C8C7}
+\definecolor{tpsGreen}{HTML}{507F61}
+\tikzset{
+  tps path/.style={line width=0.85pt,line cap=round,line join=round},
+  tps bead/.style={circle,inner sep=0pt,minimum size=2.5pt,line width=0.4pt},
+  tps basin/.style={circle,minimum size=13pt,inner sep=0pt,
+    draw=tpsTeal!45,fill=tpsTeal!8,text=tpsInk,font=\pptpt{14}\bfseries},
+  tps shoot/.style={circle,inner sep=0pt,minimum size=5.2pt,
+    draw=tpsGold!80!black,fill=tpsGold,line width=0.5pt},
+}
+
+% #1 step, #2 vertical center in page fractions, #3 title, #4 ribbon file.
+\newcommand{\TPSShootingRow}[4]{%
+  \path[fill=white,draw=black!10,line width=0.4pt,rounded corners=4pt]
+    (0.027,#2-0.080) rectangle (0.598,#2+0.080);
+  \node[circle,fill=tpsInk,text=white,minimum size=12pt,inner sep=0pt,
+    font=\pptpt{14}\bfseries] at (0.054,#2-0.046) {#1};
+  \node[anchor=west,text=tpsInk,font=\pptpt{16}\bfseries,inner sep=0pt]
+    at (0.080,#2-0.046) {#3};
+
+  % Original future: solid until a new future is proposed, dashed thereafter.
+  \ifnum#1<3
+    \draw[tps path,tpsGhost,-{Stealth[length=3pt,width=2.5pt]}]
+      (0.250,#2+0.026) -- (0.286,#2+0.035) -- (0.322,#2+0.026)
+      -- (0.358,#2+0.007) -- (0.392,#2+0.016) -- (0.438,#2+0.003);
+  \else
+    \draw[tps path,tpsGhost,densely dashed]
+      (0.250,#2+0.026) -- (0.286,#2+0.035) -- (0.322,#2+0.026)
+      -- (0.358,#2+0.007) -- (0.392,#2+0.016) -- (0.438,#2+0.003);
+  \fi
+  \foreach \x/\dy in {0.286/0.035,0.322/0.026,0.358/0.007,0.392/0.016}{%
+    \node[tps bead,draw=tpsGhost,fill=white] at (\x,#2+\dy) {};}
+
+  % The retained history, common to all four panels.
+  \draw[tps path,tpsTeal] (0.124,#2+0.003) -- (0.156,#2-0.008)
+    -- (0.188,#2-0.002) -- (0.220,#2+0.012);
+  \foreach \x/\dy in {0.156/-0.008,0.188/-0.002,0.220/0.012}{%
+    \node[tps bead,draw=tpsTeal,fill=tpsTeal!20] at (\x,#2+\dy) {};}
+
+  \ifnum#1<3
+    \draw[tps path,tpsTeal] (0.220,#2+0.012) -- (0.250,#2+0.026);
+  \else
+    \draw[tps path,tpsTeal] (0.220,#2+0.012) -- (0.250,#2-0.008);
+  \fi
+  \ifnum#1=1
+    \node[tps shoot] at (0.250,#2+0.026) {};
+    \node[font=\pptpt{13},text=tpsInk,anchor=north,inner sep=0pt]
+      at (0.250,#2+0.045) {$x_k$};
+    \node[font=\pptpt{12},text=tpsGhost!70!black,anchor=south,inner sep=0pt]
+      at (0.364,#2-0.001) {$\mathcal X^{\mathrm{old}}$};
+  \else
+    \ifnum#1=2
+      \node[tps bead,draw=tpsGold,fill=white,minimum size=4pt]
+        at (0.250,#2+0.026) {};
+      \draw[tpsGold,line width=0.7pt,-{Stealth[length=2.6pt,width=2pt]}]
+        (0.250,#2+0.020) -- (0.250,#2-0.004);
+      \node[font=\pptpt{12},text=tpsInk,anchor=north,inner sep=0pt]
+        at (0.265,#2+0.047) {$x_k\longrightarrow\hat x_k$};
+    \else
+      % Regrown future, distinct from the discarded grey branch.
+      \draw[tps path,tpsGold,-{Stealth[length=3pt,width=2.5pt]}]
+        (0.250,#2-0.008) -- (0.284,#2-0.019) -- (0.319,#2-0.006)
+        -- (0.353,#2+0.014) -- (0.388,#2-0.004) -- (0.438,#2+0.003);
+      \foreach \x/\dy in {0.284/-0.019,0.319/-0.006,0.353/0.014,0.388/-0.004}{%
+        \node[tps bead,draw=tpsGold,fill=white] at (\x,#2+\dy) {};}
+      \node[font=\pptpt{12},text=tpsInk,anchor=north,inner sep=0pt]
+        at (0.250,#2+0.046) {$\hat x_k$};
+    \fi
+    \node[tps shoot] at (0.250,#2-0.008) {};
+  \fi
+
+  \node[tps basin] at (0.108,#2+0.003) {A};
+  \node[tps basin] at (0.454,#2+0.003) {B};
+  \ifnum#1=3
+    \node[font=\pptpt{11},text=tpsGold!75!black,anchor=north,inner sep=0pt]
+      at (0.362,#2+0.049) {replace the old future};
+  \fi
+  \ifnum#1=4
+    \node[font=\pptpt{11}\bfseries,text=tpsGreen,anchor=north,inner sep=0pt]
+      at (0.362,#2+0.049) {accepted proposal};
+  \fi
+  \node[inner sep=0pt] at (0.544,#2+0.008)
+    {\includegraphics[width=0.092\paperwidth,height=0.133\paperheight,keepaspectratio]{intro/tps/#4}};
+}

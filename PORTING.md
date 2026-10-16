@@ -149,3 +149,72 @@ The deck is now a talk on the work only (16 frames, 79 pages):
   pptx scaled the whole score by gamma, which is T0/(2 gamma - 1)); the
   swap ratio and the unbiasing weight share Phi_r = V_r/kT0 + log W_r.
 * New `slides/slide-19b.tex`: OF3p-ConforNet transferability (PF0708).
+
+## Postdoctoral symposium (2026-10-16)
+
+`presentation-short.tex` builds the main talk only, including its reveals,
+and omits the backup divider and all appendix slides. It shares the full
+deck's source through `\MainTalkOnly`. Build it twice with the XeLaTeX command
+below, substituting `presentation-short.tex`, then copy
+`build/presentation-short.pdf` to `presentation-short.pdf`.
+
+* Title, event name and fixed date match the
+  [Simons Center symposium program](https://wp.nyu.edu/sccpc/event/simons-center-postdoctoral-research-symposium/).
+* Slide 54 explains both methods in the cofolding sampler, with native TikZ
+  schematics and equations checked against the TPS repository. States 1-7
+  show a double-well terminal landscape, three successive kernel-density
+  estimates and their updated OPES biases, the resulting flatter landscape,
+  cancellation of model/proposal factors, and bias-only acceptance.
+  Reproduce the native TikZ learning curves with
+  `python3 tools/make_opes_buildup.py`; the illustrative deposits and
+  parameters are saved in `figures/intro/opes/buildup.json`.
+  States 8-11 show the same base double well, a schematic
+  tempered landscape from noise/score changes, whole-path exchange, and
+  acceptance using path probabilities under both replicas. Each step has
+  a compact equation: the Gaussian noise law with noise/score scales,
+  the whole-path swap map, then the path-probability acceptance ratio.
+  The full log-weight expansion remains in the implementation reference
+  and backup algorithm.
+  State 12 replaces the pair and prose with a four-rung tempering ladder,
+  with progressively flatter terminal landscapes and neighbouring swaps.
+  Its colors and bottom-to-top ordering match the next composite slide;
+  the acceptance rule stays visible as the ladder is introduced.
+  The completed OPES column stays visible throughout the replica-exchange
+  reveals. The old toy introductions (51 and 52) remain unused sources.
+* Slide 53 combines the terms as `Phi_r = b_r + log(P_0/P_r)`; rungs are
+  described by their sampling laws rather than a physical temperature.
+  The backup exchange algorithm uses the same notation and all four path
+  statistics `(E,L,Q,D)`. Implementation references, derivation, and numeric
+  checks are in `reference/spec/cofolding-acceptance.md`.
+* EF-Tu (slide 43) is back in the main talk, after the MAP2K1 results.
+* The closing summary (slide 26) retains its figures-left / bullets-right
+  layout, with the MAP2K1 basin map and EF-Tu ribbon image on the left.
+  Three big-picture bullets cover probing cofolding models like molecular
+  simulations, evaluation through SuCOS landscapes (linked to Runs N'
+  Poses), and post-training toward a Boltzmann generator. MLFF + Boltz-2
+  is explicitly labeled ongoing. The summary is a single static slide.
+* Acknowledgements sit beneath the summary bullets in both versions;
+  there is no separate acknowledgement slide. Official Simons Foundation,
+  Mirror/Axon and Lambda logos accompany the Simons Center affiliation,
+  Axon access to draft the initial code, and the Lambda Compute Grant.
+  Original SVGs, vector PDF conversions and source hashes are saved under
+  `figures/intro/acknowledgements/`; the logos retain their original colors
+  and aspect ratios.
+* All four algorithm listings (11, 12, 13, 18b) are together in backup.
+* Slide 10's four-step shooting illustration is now native TikZ in
+  `slides/tps-shooting.tex`. Its four rows reveal at the same clicks as before;
+  the movie and takeaway follow them. Teal is the retained history, gold the
+  proposed future, and dashed grey the discarded future. Step 4 states the
+  acceptance decision generally: the cofolding sampler has no A/B reactivity
+  restriction (see the backup algorithms).
+* The new green/gold/blue ribbons match the EF-Tu figure's palette and use
+  experimental ubiquitin NMR models 1 and 7 from
+  [PDB 1D3Z](https://www.rcsb.org/structure/1D3Z). These are illustrations,
+  not Boltz-2 outputs or a simulated TPS trajectory. Reproduce them with
+  `python tools/render_tps_ubiquitin.py` (open-source PyMOL and Pillow).
+  The downloaded PDB, source hash, camera and model numbers are saved in
+  `figures/intro/tps/`; no coordinates are deformed or interpolated.
+* On hosts without the legacy `/scratch` executables in `tools/build.py`,
+  build with `mkdir -p build`, then run
+  `xelatex -interaction=nonstopmode -halt-on-error -output-directory=build presentation.tex`
+  twice and copy `build/presentation.pdf` to `presentation.pdf`.
