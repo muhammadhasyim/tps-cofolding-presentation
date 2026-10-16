@@ -166,7 +166,8 @@ below, substituting `presentation-short.tex`, then copy
   original figure 1A from the authors' notebook, clipped in PDF with its
   legend, axes and uncertainty bands intact; provenance is saved in
   `figures/intro/runs-n-poses/source.json`. Recreate the panel crop with
-  `python3 tools/extract_runs_n_poses_panel.py`. The two main questions follow.
+  `python3 tools/extract_runs_n_poses_panel.py`. The main question follows:
+  how to sample the underlying ensemble and understand what the models learn.
 * Slide 54 explains both methods in the cofolding sampler, with native TikZ
   schematics and equations checked against the TPS repository. States 1-7
   show a double-well terminal landscape, three successive kernel-density
