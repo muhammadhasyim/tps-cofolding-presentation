@@ -1,0 +1,30 @@
+{
+  "source_url": "https://github.com/plinder-org/runs-n-poses/blob/main/figures.ipynb",
+  "paper_url": "https://doi.org/10.1101/2025.02.03.636309",
+  "source_notebook_sha256": "cac2078f300d07f53cccbeeab18fb51606f32458de516b70c577d4fcf31b3310",
+  "source_notebook_cell_index": 11,
+  "source_call": "plotting.make_main_figure(common_subset_dfs_all[\"top\"], figures_dir / \"fig_1.png\")",
+  "image_sha256": "97675d09a0dfeae53fed1dcdb64576faa3715797058c6088d7b81e613039dfd7",
+  "extraction": "Original embedded image/png output decoded verbatim; no pixel changes.",
+  "panel": "Figure 1A, Success Rate (%) versus Similarity to the training set",
+  "success_definition": "Ligand RMSD < 2 angstrom and LDDT-PLI > 0.8, per make_one_plot in plotting.py.",
+  "visible_crop_pixels": [
+    0,
+    0,
+    610,
+    550
+  ],
+  "original_pixels": [
+    1201,
+    1526
+  ],
+  "original_dpi": [
+    99.9998,
+    99.9998
+  ],
+  "retrieved": "2026-10-16",
+  "panel_pdf": "figure1a.pdf",
+  "panel_pdf_sha256": "8f29956f9a63cf91acc42d75f62f30a65ee800c16005a3d11ffa30708c0e8958",
+  "panel_crop": "Native PDF crop; a white rectangle at [600,0,610,440] hides only the adjacent panel B y-axis label, preserving panel A sample-count labels below y=440. Original image pixels are retained.",
+  "reproduce_panel": "python3 tools/extract_runs_n_poses_panel.py"
+}
