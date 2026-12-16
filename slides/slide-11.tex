@@ -1,41 +1,24 @@
-% pptx slide 14 (presented 11): Example: Probing Boltz-2 with OPES.
-% Algorithm 1, typeset natively (the pptx has a picture of it), corrected
-% against the code (evaluation/tps/replica_exchange.py, loop.py):
-%   - every round records the current state, accepted or not (a rejected
-%     move repeats the old path); the pptx recorded only on acceptance;
-%   - the weight unbiases to the Boltz-2 path law; there is no physical
-%     energy U (the pptx had U(x) and "unbias to e^{-beta U}");
-%   - the pCN move on the stored noise is listed with the other two.
-% No animations.
-\begin{frame}[t]{Example: Probing Boltz-2 with OPES}
-\Pbox{0.080}{0.125}{0.920}{0.930}{%
-\begin{Palgo}{1}{Boltz-2 as a TPS+OPES sampler}
+% Backup Algorithm 1: Boltz-2 Enhanced TPS + OPES loop (theory.tex Secs. 1.1-1.2, anc/appendix_algorithms.tex).
+\begin{frame}[t]{Backup: Algorithm 1 (Boltz-2 Enhanced TPS + OPES)}
+\Pbox{0.065}{0.125}{0.935}{0.935}{%
+\begin{Palgo}{1}{Boltz-2 Enhanced TPS + OPES on fixed conditioning $\bm{c}$}
 \begin{algorithmic}[1]
-\Require Boltz-2 sampler on $\sigma_0>\dots>\sigma_L\approx0$; CV $s$; $k_BT$; OPES $(\gamma,\Delta,\texttt{pace})$; $p_{\mathrm{rs}},p_{\mathrm{pCN}},\phi$; rounds $T$
-\Ensure Terminal ensemble $\{x_L^{(t)}\}$ with unbiasing weights $\{w^{(t)}\}$
-\State $\mathcal X\gets\Fn{FullDenoise}()$;\ \ $V\gets\varnothing$;\ \ $s_{\mathrm{cur}}\gets s(x_L)$
-  \Comment{full path noise$\to$structure from the prior; no kernels yet}
+\Require schedule $\sigma_0>\dots>\sigma_L$ ($154$ noisy steps $\mathcal{K}$, $46$ noiseless); CVs $s(\bm{x}_L)$; pCN $\rho\in(0,1)$, index law $\pi_k$; OPES $(\gamma_{\mathrm{wt}},\beta\Delta E,\texttt{pace})$; rounds $T$
+\Ensure Terminal structures $\{\bm{x}_L^{(t)}\}$ and epoch-MBAR / SNIS weights $\{W^{(t)}\}$ targeting $p_\theta(\bm{x}_L\mid\bm{c})$
+\State draw frozen walker inputs $\bm{\omega}=\bigl(\bm{x}_0,\{(\bm{R}_j,\bm{t}_j)\}_{j=0}^{L-1}\bigr)$ once per walker and hold fixed
+\State draw standardized noises $\bm{\xi}_j\sim\mathcal{N}(0,I)$ ($j\in\mathcal{K}$);\ \ $\bm{X}\gets\mathcal{F}_{\bm{c}}(\bm{\Omega})$;\ \ $s_L\gets s(\bm{x}_L)$;\ \ $V_0\gets 0$
 \For{$t=1,2,\dots,T$}
-  \State $u\gets\Fn{rand}()$
-  \If{$u<p_{\mathrm{rs}}$}
-    \State $\mathcal X',\mathrm{acc}\gets\Fn{ReshuffleMove}(\mathcal X,V)$
-      \Comment{global move: re-denoise the entire path}
-  \ElsIf{$u<p_{\mathrm{rs}}+p_{\mathrm{pCN}}$}
-    \State $\mathcal X',\mathrm{acc}\gets\Fn{PCNMove}(\mathcal X,V)$
-      \Comment{local move: $\varepsilon'=\rho\,\varepsilon+\sqrt{1-\rho^2}\,\xi$ on the stored noise}
-  \Else
-    \State $\mathcal X',\mathrm{acc}\gets\Fn{ShootMove}(\mathcal X,V)$
-      \Comment{local move: forward shooting (Alg.~2)}
+  \State $(\bm{\Omega}',\bm{X}',\mathrm{acc})\gets\Fn{PCNShootMove}(\bm{\Omega},\bm{X},V_{t-1},\rho,\pi_k)$
+    \Comment{fixed bias within round $t$ (Alg.~2)}
+  \If{$\mathrm{acc}$}
+    \State $(\bm{\Omega},\bm{X})\gets(\bm{\Omega}',\bm{X}')$;\ \ $s_L\gets s(\bm{x}_L')$
   \EndIf
-  \State \textbf{if} acc \textbf{then} $\mathcal X\gets\mathcal X'$;\ \ $s_{\mathrm{cur}}\gets s(x_L)$
-    \Comment{rejected: keep the old path}
-  \State $V.\Fn{Update}(s_{\mathrm{cur}},t)$
-    \Comment{every round, at the committed CV (Alg.~3)}
-  \State record $x_L^{(t)}\gets x_L$,\ \ $w^{(t)}\gets\exp\bigl(+V(s_{\mathrm{cur}})/k_BT\bigr)$
-    \Comment{every round, accepted or not}
+  \State $V_t\gets V_{t-1}.\Fn{Update}(s_L,t)$
+    \Comment{adaptive KDE bank deposit \& merge (Alg.~3)}
+  \State record $(s_L,\bm{x}_L)$ and bias snapshot $V_t$ for post-burn-in epoch-MBAR / SNIS
 \EndFor
-\State \Return $\{x_L^{(t)}\},\ \{w^{(t)}\}$
-  \Comment{$w$ unbiases to the Boltz-2 terminal law}
+\State solve MBAR over static bias epochs $a=1,\dots,S$: $W_n=\bigl[\sum_{b=1}^{S}N_b\,e^{f_b-V_b(s_n)}\bigr]^{-1}$
+\State \Return $\{\bm{x}_L^{(n)},W_n\}$,\ \ $\widehat{F}(s)=-\ln\sum_n W_n K_h(s-s_n)+C$
 \end{algorithmic}
 \end{Palgo}}
 \end{frame}

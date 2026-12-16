@@ -88,6 +88,9 @@ def main() -> None:
         safe = np.where(alpha > 1e-3, alpha, 1.0)[..., None]
         rgb = np.where(alpha[..., None] > 1e-3, (a - (1.0 - safe)) / safe, 0.0)
         Image.fromarray((np.dstack([np.clip(rgb, 0, 1), alpha]) * 255).round().astype(np.uint8), "RGBA").save(path)
+    from incremental_layers import make_incremental_sequence
+
+    make_incremental_sequence([OUT / f"marg_k{step:02d}.png" for step in range(1, len(pf.METHODS) + 1)])
     print("rounds:", {m: tight.get(m, {}).get("round") for m in pf.METHODS}, flush=True)
     print("x extent", V["x"], "y extent", V["y"], "methods", list(curves))
 

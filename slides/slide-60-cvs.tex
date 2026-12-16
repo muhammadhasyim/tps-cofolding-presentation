@@ -1,0 +1,22 @@
+% Frame 6: Collective Variables (3-column 1:1 grid, zero wordy captions, figures maximized!).
+\begin{frame}[t]{Collective Variables: What We Measure on Each Structure}
+
+% Column 1: Protein CVs
+\Pbox<1->{0.025}{0.130}{0.332}{0.188}[c]{\pptpt{20.5}\textbf{1. Protein CVs}}%
+\Pimg<1->{0.024}{0.200}{0.334}{0.835}{paper_v2/cv_col1_protein}%
+\Pbox<1->{0.024}{0.850}{0.334}{0.945}[c]{\pptpt{18}Loop RMSD, backbone distances $d_{ab}$\\and radius of gyration $R_g$}%
+
+% Column 2: Ligand & Pocket CVs
+\Pbox<2->{0.346}{0.130}{0.654}{0.188}[c]{\pptpt{20.5}\textbf{2. Ligand \& Pocket CVs}}%
+\Pimg<2->{0.345}{0.200}{0.655}{0.835}{paper_v2/cv_col2_ligand}%
+\Pbox<2->{0.344}{0.850}{0.656}{0.945}[c]{\pptpt{18}Ligand RMSD in the pocket\\and ligand--protein contacts}%
+
+% Column 3: Training-Proximity CV (Dynamic SuCOS)
+\Pbox<3->{0.664}{0.130}{0.976}{0.188}[c]{\pptpt{20.5}\textbf{3. Training Proximity}}%
+\Pimg<3->{0.666}{0.200}{0.974}{0.835}{paper_v2/cv_col3_sucos}%
+\Pbox<3->{0.662}{0.850}{0.978}{0.945}[c]{\pptpt{18}\textbf{SuCOS:} feature and shape overlap\\with the nearest training ligand}%
+
+\Pdraw<2->{\draw[black!14,line width=0.5pt] (0.339,0.135) -- (0.339,0.930);}%
+\Pdraw<3->{\draw[black!14,line width=0.5pt] (0.660,0.135) -- (0.660,0.930);}%
+
+\end{frame}

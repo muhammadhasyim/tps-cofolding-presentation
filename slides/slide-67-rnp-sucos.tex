@@ -1,0 +1,118 @@
+% Frames 13-14: three axes of a prediction drawn as an isometric 3-D space (one axis per click), then the three
+% Runs N' Poses complexes, one column per click, closing on the memorization takeaway card.
+
+% Isometric axes: x = accuracy (down-left), y = memorization (down-right), z = confidence (up); L = axis length.
+\def\IsoL{2.75}\def\IsoS{1.12}
+% Framed pocket close-up (white card, thin frame) for the Runs N' Poses columns.
+\newcommand{\RnpPose}[1]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.5pt}%
+  \fcolorbox{black!55}{white}{\includegraphics[width=0.170\paperwidth,height=0.195\paperheight,keepaspectratio]{#1}}}}
+\begin{frame}[t]{Interpretability and Evaluations: Three Axes of a Prediction}
+
+\Pbox{0.010}{0.130}{0.560}{0.965}[c]{%
+\begin{tikzpicture}[x={(-0.866cm,-0.5cm)}, y={(0.866cm,-0.5cm)}, z={(0cm,1cm)},
+    every node/.style={inner sep=1pt}]
+  \path[use as bounding box] (-4.35cm,-3.10cm) rectangle (4.35cm,4.25cm);
+  % Back panes: floor (z = 0) and the two walls (x = 0, y = 0), with a light grid
+  \fill[black!6]  (0,0,0) -- (\IsoL,0,0) -- (\IsoL,\IsoL,0) -- (0,\IsoL,0) -- cycle;
+  \fill[black!3]  (0,0,0) -- (0,\IsoL,0) -- (0,\IsoL,\IsoL) -- (0,0,\IsoL) -- cycle;
+  \fill[black!9]  (0,0,0) -- (\IsoL,0,0) -- (\IsoL,0,\IsoL) -- (0,0,\IsoL) -- cycle;
+  \foreach \t in {0.9167,1.8333} {
+    \draw[black!16, line width=0.4pt] (\t,0,0) -- (\t,\IsoL,0) (0,\t,0) -- (\IsoL,\t,0);
+    \draw[black!16, line width=0.4pt] (0,\t,0) -- (0,\t,\IsoL) (0,0,\t) -- (0,\IsoL,\t);
+    \draw[black!16, line width=0.4pt] (\t,0,0) -- (\t,0,\IsoL) (0,0,\t) -- (\IsoL,0,\t);
+  }
+  \draw[black!28, line width=0.5pt] (\IsoL,0,0) -- (\IsoL,\IsoL,0) -- (0,\IsoL,0) -- (0,\IsoL,\IsoL)
+        -- (0,0,\IsoL) -- (\IsoL,0,\IsoL) -- cycle;
+  % Axes along the seams, one per click
+  \only<1->{\draw[violet!75!black, line width=1.6pt, -{Stealth[length=6pt,width=5pt]}] (0,0,0) -- (0,0,\IsoL+0.55);
+    \node[anchor=south, align=center, text=violet!75!black] at (0,0,\IsoL+0.60)
+      {\pptpt{19}\textbf{Confidence}\\[-1pt]{\pptpt{16.5}\color{black!70}model landscape $F_\theta$, ipTM}};}
+  \only<2->{\draw[teal!75!black, line width=1.6pt, -{Stealth[length=6pt,width=5pt]}] (0,0,0) -- (\IsoL+0.55,0,0);
+    \node[anchor=north, align=center, text=teal!75!black] at (\IsoL+0.62,0,0)
+      {\pptpt{19}\textbf{Accuracy}\\[-1pt]{\pptpt{16.5}\color{black!70}RMSD to the crystal}};}
+  \only<3->{\draw[IssueRed, line width=1.6pt, -{Stealth[length=6pt,width=5pt]}] (0,0,0) -- (0,\IsoL+0.55,0);
+    \node[anchor=north, align=center, text=IssueRed] at (0,\IsoL+0.62,0)
+      {\pptpt{19}\textbf{Memorization}\\[-1pt]{\pptpt{16.5}\color{black!70}SuCOS to the nearest}\\[-2pt]{\pptpt{16.5}\color{black!70}training ligand}};}
+  \fill[mDarkTeal] (0,0,0) circle (2.2pt);
+  % Click 5: the sampled ensemble, each structure with its shadow on the floor
+  \only<5->{%
+    \foreach \a/\b/\c in {0.45/2.00/2.02,0.31/1.87/1.93,0.46/2.19/1.99,0.35/2.04/2.09,0.47/1.78/2.05,0.56/1.71/2.00,
+        0.15/1.72/1.83,0.41/1.72/2.08,0.48/1.92/1.75,0.36/1.94/2.06,0.21/1.86/1.93,0.32/2.14/1.95,0.44/2.11/1.98,
+        0.43/1.97/2.06,0.25/1.96/2.21,0.20/2.10/2.06,0.35/2.31/2.14,0.26/1.96/2.12,0.42/2.07/2.04,0.56/2.21/1.97,
+        0.48/1.87/2.07,0.26/1.85/2.03,0.41/0.93/1.26,0.21/0.85/1.17,0.27/0.73/1.63,0.47/0.70/1.40,0.30/0.99/1.39,
+        0.30/0.81/1.43,0.31/0.57/1.45,0.27/0.94/1.54,0.35/0.86/1.40,0.44/0.75/1.53,0.12/0.81/1.21,0.18/0.70/1.32,
+        0.38/1.11/1.33,0.24/0.78/1.52,0.32/0.72/1.55,0.34/0.58/1.44,2.06/1.56/0.88,1.90/1.92/0.87,2.07/1.64/0.84,
+        1.69/1.55/0.89,1.67/1.90/0.64,2.19/1.60/0.94,2.07/1.47/1.00,2.31/1.74/0.82,2.02/1.57/0.98,1.95/1.74/0.75,
+        1.94/1.52/1.00,2.02/1.92/0.85}
+      {\fill[black!30, opacity=0.55] ({\a*\IsoS},{\b*\IsoS},0) circle (1.0pt);}
+    \foreach \a/\b/\c in {0.45/2.00/2.02,0.31/1.87/1.93,0.46/2.19/1.99,0.35/2.04/2.09,0.47/1.78/2.05,0.56/1.71/2.00,
+        0.15/1.72/1.83,0.41/1.72/2.08,0.48/1.92/1.75,0.36/1.94/2.06,0.21/1.86/1.93,0.32/2.14/1.95,0.44/2.11/1.98,
+        0.43/1.97/2.06,0.25/1.96/2.21,0.20/2.10/2.06,0.35/2.31/2.14,0.26/1.96/2.12,0.42/2.07/2.04,0.56/2.21/1.97,
+        0.48/1.87/2.07,0.26/1.85/2.03,0.41/0.93/1.26,0.21/0.85/1.17,0.27/0.73/1.63,0.47/0.70/1.40,0.30/0.99/1.39,
+        0.30/0.81/1.43,0.31/0.57/1.45,0.27/0.94/1.54,0.35/0.86/1.40,0.44/0.75/1.53,0.12/0.81/1.21,0.18/0.70/1.32,
+        0.38/1.11/1.33,0.24/0.78/1.52,0.32/0.72/1.55,0.34/0.58/1.44,2.06/1.56/0.88,1.90/1.92/0.87,2.07/1.64/0.84,
+        1.69/1.55/0.89,1.67/1.90/0.64,2.19/1.60/0.94,2.07/1.47/1.00,2.31/1.74/0.82,2.02/1.57/0.98,1.95/1.74/0.75,
+        1.94/1.52/1.00,2.02/1.92/0.85}
+      {\fill[IdeaBlue!80, draw=white, line width=0.25pt] ({\a*\IsoS},{\b*\IsoS},{\c*\IsoS}) circle (1.6pt);}
+  }
+  % Click 4: one top-ranked prediction, with drop lines that read off its three coordinates
+  \only<4->{%
+    \draw[black!60, densely dashed, line width=0.6pt] (0.45,2.30,2.62) -- (0.45,2.30,0) -- (0.45,0,0)
+          (0.45,2.30,0) -- (0,2.30,0);
+    \node[star, star points=5, star point ratio=2.3, fill=orange!90!black, draw=white, line width=0.4pt,
+          minimum size=10pt, inner sep=0pt] at (0.45,2.30,2.62) {};
+    \node[anchor=south west, xshift=1pt, yshift=3pt] at (0.45,2.30,2.62) {\pptpt{17}\textbf{top-1 pose}};}
+\end{tikzpicture}}%
+
+\Pbox{0.570}{0.150}{0.975}{0.935}{\pptpt{19.5}%
+  \begin{itemize}\setlength{\itemsep}{7pt}
+    \item<1-> \textcolor{violet!75!black}{\textbf{Confidence:}} the probability the model assigns, read from the landscape $F_\theta$ or ipTM.
+    \item<2-> \textcolor{teal!75!black}{\textbf{Accuracy:}} structural recovery, as the RMSD to the crystal.
+    \item<3-> \textcolor{IssueRed}{\textbf{Memorization:}} proximity to the training data, as the SuCOS of the nearest training ligand.
+    \item<4-> Current benchmarks \textbf{score single poses}: one point per complex.
+    \item<5-> Enhanced TPS \idea{\textbf{measures the probability of every state}} in this space.
+  \end{itemize}
+}%
+
+\TakeCard<6|handout:2>{Key Idea: The Axes as Collective Variables}{%
+  {\pptpt{20}Bias \textbf{SuCOS} with enhanced TPS, then project the reweighted samples onto\par}\vspace{6pt}
+  {\pptpt{22}$F_\theta(\mathrm{SuCOS},\,\mathrm{RMSD})$\par}\vspace{6pt}
+  {\pptpt{20}Among correct poses, SuCOS shows whether the model \idea{\textbf{moves closer to the training set}}.\par}}%
+
+\end{frame}
+
+% Three post-cutoff Runs N' Poses complexes: landscape on the paper's own axes, then the most likely pose.
+\begin{frame}[t]{Runs N' Poses: Memorization in the Conformational Ensemble}
+
+% Column 1: 8A3A-KYR
+\Pbox<1->{0.020}{0.115}{0.320}{0.205}[c]{\pptpt{20}\textbf{8A3A--KYR}\\{\pptpt{17.5}correct, near the training set}}%
+\Pimg<1->{0.020}{0.212}{0.320}{0.580}{paper_v2/rnp_8a3a_pct}%
+\Pbox<1->{0.024}{0.598}{0.202}{0.800}[c]{\RnpPose{paper_v2/rnp_8a3a_pose1_crop}}%
+\Pbox<1->{0.205}{0.612}{0.322}{0.790}{\pptpt{16.5}\StateBadge{1}\ $100\%$\\[1pt]within $2$\,\AA\\[1pt]SuCOS $0.85$}%
+\Pbox<1->{0.020}{0.814}{0.320}{0.955}[c]{\pptpt{18}\textbf{Correctness and memorization are inseparable} for this complex.}%
+
+% Column 2: 8CJG-UV3
+\Pbox<2->{0.345}{0.115}{0.645}{0.205}[c]{\pptpt{20}\textbf{8CJG--UV3}\\{\pptpt{17.5}correct, \idea{\textbf{far from the training set}}}}%
+\Pimg<2->{0.345}{0.212}{0.645}{0.580}{paper_v2/rnp_8cjg_pct}%
+\Pbox<2->{0.349}{0.598}{0.527}{0.800}[c]{\RnpPose{paper_v2/rnp_8cjg_pose1_crop}}%
+\Pbox<2->{0.530}{0.612}{0.647}{0.790}{\pptpt{16.5}\StateBadge{1}\ $74\%$\\[1pt]within $2$\,\AA\\[1pt]SuCOS ${\approx}\,0.1$}%
+\Pbox<2->{0.345}{0.814}{0.645}{0.955}[c]{\pptpt{18}Boltz-2 reaches the correct pose \idea{\textbf{without moving toward the training set}}.}%
+
+% Column 3: 8C3U-T9C
+\Pbox<3->{0.670}{0.115}{0.975}{0.205}[c]{\pptpt{20}\textbf{8C3U--T9C}\\{\pptpt{17.5}\issue{\textbf{incorrect}}, near the training set}}%
+\Pimg<3->{0.672}{0.212}{0.972}{0.580}{paper_v2/rnp_8c3u_pct}%
+\Pbox<3->{0.674}{0.598}{0.852}{0.800}[c]{\RnpPose{paper_v2/rnp_8c3u_pose1_crop}}%
+\Pbox<3->{0.855}{0.612}{0.978}{0.790}{\pptpt{16.5}\StateBadge{1}\ $59\%$\\[1pt]$20$--$28$\,\AA\ off\\[1pt]SuCOS ${\approx}\,0.3$}%
+\Pbox<3->{0.670}{0.814}{0.975}{0.955}[c]{\pptpt{18}Boltz-2 selects poses that resemble the training set \issue{\textbf{at the expense of the correct pose}}.}%
+
+\Pdraw<2->{\draw[black!14, line width=0.5pt] (0.3325,0.130) -- (0.3325,0.945);}%
+\Pdraw<3->{\draw[black!14, line width=0.5pt] (0.6575,0.130) -- (0.6575,0.945);}%
+
+\TakeCard<4|handout:2>{Key Takeaway: Memorization}{%
+  {\pptpt{20}With SuCOS as a collective variable, enhanced TPS measures\\
+   the \textbf{memorized share of an ensemble}.\par}\vspace{8pt}
+  {\pptpt{20}Three complexes, three features: correctness and memorization \textbf{inseparable},\\
+   a correct pose \idea{\textbf{far from the training set}}, and poses that resemble the\\
+   training set \issue{\textbf{at the expense of the correct pose}}.\par}}%
+
+\end{frame}

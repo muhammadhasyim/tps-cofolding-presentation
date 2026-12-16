@@ -1,0 +1,27 @@
+% Frame 12: EF-Tu Zoom-In 2 - Nucleotides: GTP/Phe-tRNA Lock vs. GDP Switch-I Refolding (large panels & >=8.6-9.2 pt bullets).
+\begin{frame}[t]{EF-Tu with Nucleotides: GTP/tRNA Lock vs.\ GDP Refolding}
+
+% Left progressive visual stage (0.025..0.545)
+\Pimg<1>{0.025}{0.130}{0.545}{0.935}{paper_v2/eftu_gtp_stage}%
+\Pimg<2>{0.032}{0.128}{0.538}{0.940}{paper_v2/eftu_gdp_land_dssp}%
+\Pimg<3->{0.022}{0.160}{0.548}{0.905}{paper_v2/eftu_gdp_3poses_stage}%
+
+% Right argument & takeaway stage (0.562..0.974)
+\Pbox{0.562}{0.118}{0.974}{0.232}{%
+  \begin{block}{\centering\pptpt{19}Nucleotide Allostery}
+    \centering\pptpt{16.5}How do GTP, tRNA, and GDP reshape $F_\theta$?
+  \end{block}}%
+
+\Pbox{0.556}{0.255}{0.976}{0.782}{\pptpt{18.2}%
+  \begin{itemize}\setlength{\itemsep}{7pt}
+    \item<1-> \textbf{GppNHp \& Phe-tRNA:} lock \idea{\textbf{one compact basin}} ($>99.95\%$, $<1.1$\,\AA); rare $0.33\%$ tRNA state clashes at \texttt{OXT} (\issue{$<1.8$\,\AA}).
+    \item<2-> \textbf{GDP$\cdot$Mg$^{2+}$ pathway:} losing $\gamma$-P unlocks switch-I $\alpha$-helix ($n_{\mathrm{H}}{=}7$) $\to$ $\beta$-hairpin ($n_{\mathrm{E}}{=}4$).
+    \item<3-> \textbf{Equilibrium bias:} open 1TUI crystal is a \issue{\textbf{rare $0.0009\%$ state}} ($6$--$11\,k_{\mathrm{B}}T$ closed bias vs.\ smFRET).
+  \end{itemize}}%
+
+\Pbox<3->{0.562}{0.798}{0.974}{0.945}{%
+  \begin{block}{\centering\pptpt{19}Key Takeaway}
+    \centering\pptpt{17}\idea{\textbf{Learns switch-I pathway}}, \issue{\textbf{inverts GDP weights}}
+  \end{block}}%
+
+\end{frame}

@@ -1,0 +1,40 @@
+% Frame 12: EF-Tu with GDP and aurodox. Every panel scaled so its labels print near 9-9.5 pt; one bullet per click,
+% each with its figure; closes on the case-study takeaway card that leads into the three axes.
+\begin{frame}[t]{EF-Tu with GDP and Aurodox: Off-Site Pose \& Mirrored Stereocenters}
+
+% Click 1: landscape (scale 0.97)
+\Pimg<1|handout:1>{0.065}{0.165}{0.504}{0.860}{paper_v2/eftu_aur_2d}%
+% Click 2: model profile over the force-field energy along path 1 (scale 0.97)
+\Pimg<2|handout:2>{0.046}{0.180}{0.524}{0.838}{paper_v2/eftu_aur_1d}%
+% Clicks 3-4: hinge figure (scale 0.875); its lower half, path 3 to the crystal pose, waits for click 4
+\Pimg<3-4|handout:3>{0.060}{0.125}{0.509}{0.945}{paper_v2/eftu_aur_hinge_stage}%
+\Pmask<3|handout:0>{0.020}{0.524}{0.552}{0.950}%
+% Click 5: one stereocentre in a generated structure vs the crystal, then the census over all structures
+\Pimg<5-|handout:4->{0.070}{0.132}{0.470}{0.372}{paper_v2/eftu_aur_chiral_left}%
+\Pbox<5-|handout:4->{0.050}{0.378}{0.160}{0.430}[c]{\pptpt{17}aurodox}%
+\Pbox<5-|handout:4->{0.160}{0.378}{0.335}{0.430}[c]{\mbox{\pptpt{17}generated: \issue{\textbf{mirrored}}}}%
+\Pbox<5-|handout:4->{0.335}{0.378}{0.480}{0.430}[c]{\pptpt{17}crystal (1HA3)}%
+\Pimg<5-|handout:4->{0.025}{0.450}{0.545}{0.840}{paper_v2/eftu_aur_stereo_bars}%
+
+\Pbox{0.562}{0.120}{0.974}{0.240}{\ABTbox{Aurodox}{Holds EF-Tu$\cdot$GDP in its GTP-like form}}%
+
+\Pbox{0.556}{0.262}{0.976}{0.940}{\pptpt{19.5}%
+  \begin{itemize}\setlength{\itemsep}{4pt}
+    \item<1-> \textbf{Dominant pose:} state \textbf{1} ($54\%$ chance) lies \issue{\textbf{$22$\,\AA\ from the site in 1HA3}}.
+    \item<2-> \textbf{Path 1:} $\Delta U$ rises with $F_\theta$, and both profiles \idea{\textbf{order the states nearly alike}}.
+    \item<3-> \textbf{Hinge:} the antibiotic swings $148^\circ$ into the I--III cleft; domains II--III then turn about one hinge axis.
+    \item<4-> \textbf{Crystal pose:} path 3 reaches state \textbf{5} ($23\%$), \idea{\textbf{the pose of 1HA3}}.
+    \item<5-> \textbf{Stereochemistry:} a typical structure mirrors \issue{\textbf{5 of 11}} stereocenters, without counterpart in experiment.
+  \end{itemize}}%
+
+% Click 6: white-out takeaway across the three case studies
+\TakeCard<6|handout:5>{Key Takeaway: Case Studies}{%
+  {\pptpt{20}\begin{tabular}{@{}l@{\enspace}l@{}}
+   \Xmark & \textbf{MAP2K1:} a likely hallucinated pose without force-field support\\[3pt]
+   \Cmark & \textbf{EF-Tu apo:} an unseen intermediate supported by force-field energetics\\[3pt]
+   \Xmark & \textbf{EF-Tu + aurodox:} an off-site dominant pose with mirrored stereocenters
+   \end{tabular}\par}\vspace{9pt}
+  {\pptpt{21.5}\idea{\textbf{The ensembles indicate both learned physics and memorization.}}\\
+   \pptpt{20}\textbf{Next:} measure the extent of memorization in an ensemble.\par}}%
+
+\end{frame}

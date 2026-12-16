@@ -1,44 +1,68 @@
 \RequirePackage{fix-cm}
 \documentclass[9pt,t,aspectratio=169]{beamer}
-% Beamer port of jobtalk_allostery.pptx, cut down to a talk on the work
-% itself: the About Me, outline and future-directions slides (pptx-presented
-% 2-5 and 20-25) are removed. Slide files keep their pptx-presented numbers;
-% placement and reveal order follow reference/spec/ (tools/pptx_spec.py).
-% Build: python tools/build.py
+% Beamer deck synchronized with the completed manuscript and 27-figure SI:
+% "What Do Co-Folding Models Learn? Insights from Enhanced Transition Path Sampling"
+% Shared 15-frame main talk (~20-25 min) across presentation.tex and presentation-short.tex,
+% plus a structured SI & extended-case-study backup appendix in presentation.tex.
+% Build & QA: python tools/build.py --audit --strict-size
 \input{theme/preamble.tex}
 
 \begin{document}
+% 1. Fast Motivation, Why TPS Segue & Trajectory Shooting (Frames 1-4)
 \input{slides/slide-01.tex}
-\input{slides/slide-06.tex}
-\input{slides/slide-07.tex}
-\input{slides/slide-08.tex}
-\input{slides/slide-09.tex}
-\input{slides/slide-10.tex}
+\input{slides/slide-02-motivation.tex}
+\input{slides/slide-03-why-tps.tex}
+\input{slides/slide-04-tps-shooting.tex}
+
+% 2. Enhanced TPS Theory, Collective Variables, Pathways & Scaling Laws (Frames 5-8)
 \input{slides/slide-54.tex}
-\input{slides/slide-53.tex}
-\input{slides/slide-41.tex}
-\input{slides/slide-50.tex}
-\input{slides/slide-43.tex}
-% \input{slides/slide-19b.tex}  % OF3p-ConforNet transferability, held back for now
+\input{slides/slide-60-cvs.tex}
+\input{slides/slide-61-pathways.tex}
 \input{slides/slide-38.tex}
+
+% 3. Two-Well Hallucinated Chimera: MAP2K1-FZC (Frame 9)
+\input{slides/slide-41.tex}
+
+% 4. Complete 5-State EF-Tu Cycle & Focused Zoom-Ins (Apo & Aurodox)
+\input{slides/slide-64-eftu-cycle.tex}
+\input{slides/slide-43.tex}
+% \input{slides/slide-65-eftu-nucleotides.tex}
+\input{slides/slide-66-eftu-aurodox.tex}
+
+% 5. Three-Axis Interpretability Framework (Runs N' Poses Dynamic SuCOS) & Summary (Frames 14-15)
+\input{slides/slide-67-rnp-sucos.tex}
 \input{slides/slide-26.tex}
 
-% The short driver defines MainTalkOnly to omit the entire backup section.
-\ifdefined\MainTalkOnly\else
-\appendix
-\begin{frame}[t]{Backup Slides}
-\end{frame}
-\input{slides/slide-11.tex}
-\input{slides/slide-12.tex}
-\input{slides/slide-13.tex}
-\input{slides/slide-18b.tex}
-\input{slides/slide-40.tex}
-\input{slides/slide-42.tex}
-\input{slides/slide-44.tex}
-\input{slides/slide-45.tex}
-\input{slides/slide-46.tex}
-\input{slides/slide-47.tex}
-\input{slides/slide-48.tex}
-\input{slides/slide-49.tex}
-\fi
+% Backup slides commented out per user preference (uncomment individual \input lines if needed).
+% \ifdefined\MainTalkOnly\else
+% \appendix
+% \begin{frame}[t]{Backup Slides: Algorithms, SI Pedagogy, and Extended Case Studies}
+% \Pbox{0.055}{0.180}{0.945}{0.880}{\pptpt{17.5}%
+%   \begin{itemize}\setlength{\itemsep}{0.52em}
+%     \item \textbf{Algorithms 1--4:} noise-space tube proposal, OPES MetaD/Explore, score-tempered replica exchange, multithermal expanded bias, and epoch MBAR
+%     \item \textbf{Sampling \& Scaling Theory:} 200-step protocol, KL-spaced ladders ($N-1\propto\sqrt{d}$), analytic double well, Gumbel coverage, height diffusion $D_u$, and memory time $T_{\mathrm{mem}}$
+%     \item \textbf{Collective Variables \& Diagnostics:} complete target CV table, watershed state/string relaxation, drag structural divergence, screw-axis, DSSP, clashes, and chiral volume $\Xi$
+%     \item \textbf{Single-Funnel \& Kinase Benchmarks:} chignolin, Src kinase, equilibrium over-stabilization ledger, MAP2K1 5-method marginals, p38$\alpha$ dual-pocket switch and RMSF, Stein/AMARO thermometers, and EF-Tu$\cdot$aurodox branches 2--5
+%   \end{itemize}}
+% \end{frame}
+% \input{slides/slide-11.tex}
+% \input{slides/slide-12.tex}
+% \input{slides/slide-13.tex}
+% \input{slides/slide-18b.tex}
+% \input{slides/slide-b01-protocol.tex}
+% \input{slides/slide-b02-double-well.tex}
+% \input{slides/slide-b03-multithermal-mbar.tex}
+% \input{slides/slide-b04-scaling-proofs.tex}
+% \input{slides/slide-b05-cv-table.tex}
+% \input{slides/slide-b06-states-strings-drag.tex}
+% \input{slides/slide-b07-diagnostics.tex}
+% \input{slides/slide-b08-single-funnels.tex}
+% \input{slides/slide-b08-chignolin-ring.tex}
+% \input{slides/slide-50.tex}
+% \input{slides/slide-b09-p38-context.tex}
+% \input{slides/slide-b10-p38-rmsf.tex}
+% \input{slides/slide-b11-temperature.tex}
+% \input{slides/slide-53.tex}
+% \input{slides/slide-b13-aurodox-branches.tex}
+% \fi
 \end{document}

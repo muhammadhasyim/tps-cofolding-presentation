@@ -1,44 +1,21 @@
-% New (not in the pptx): Algorithm 4, the replica-exchange loop behind
-% TPS-OPES-PT, in the style of Algorithms 1-3. From the code
-% (evaluation/tps/replica_exchange.py; physics/bias/composite_kernel_expanded.py):
-%   - each rung r samples its own tempered path law P_r under its own bias
-%     V_r = CV kernel bias (+ OPES-MultiThermal part on u = -log W_r on the
-%     auxiliary rungs, as in OneOPES);
-%   - even/odd neighbour sweeps alternate; one walker of each rung is paired;
-%   - the swap ratio is Phi_r(X_i) + Phi_{r+1}(X_j) - Phi_r(X_j) - Phi_{r+1}(X_i)
-%     with Phi_r = V_r/kT + log dP_0/dP_r, i.e. the log unbiasing weight, and
-%     log W_r is rescored from stored noise sums (E, L, Q, D): no model call;
-%   - the whole path, stored noise included, is swapped;
-%   - every walker is recorded each round with log w = Phi_r.
-% No animations.
-\begin{frame}[t]{TPS-OPES-PT: Replica Exchange Between Rungs}
-\Pbox{0.080}{0.135}{0.920}{0.930}{%
-\begin{Palgo}{4}{TPS-OPES-PT: replica exchange across tempered rungs}
+% Backup Algorithm 4: Score-Tempered Replica Exchange & Multithermal Bias (theory.tex Sec. 1.3).
+\begin{frame}[t]{Backup: Algorithm 4 (Score Tempering, Multithermal Bias \& Swaps)}
+\Pbox{0.055}{0.125}{0.945}{0.940}{%
+\begin{Palgo}{4}{Score-Tempered Replica Exchange with OPES-Expanded Multithermal Bias}
 \begin{algorithmic}[1]
-\Require rungs $r=0,\dots,R-1$ with noise mean/scale $(m_r,c_r)$, $n_r$ walkers each; common $k_BT_0$;
-  per-rung bias $V_r$ (CV kernels, plus optional OPES-MultiThermal);
-  path weight $\log W_r=\log\frac{P_0}{P_r}$ from stored Gaussian statistics $(E,L,Q,D)$
-\Ensure base-law ensemble $\{x_L\}$ with weights $\{w\}$
-\Statex \textbf{define} $\Phi_r(\mathcal X)=V_r(\mathcal X)/k_BT_0+\log W_r(\mathcal X)$
-  \Comment{log-weight of $\mathcal X$ on rung $r$ against the base law}
-\State $\mathcal X\gets\Fn{FullDenoise}(m_r,c_r)$ for every walker of every rung
-  \Comment{each rung draws from its own path law $P_r$}
+\Require rungs $i=0,\dots,R-1$ with KL-spaced $(\gamma_i,c_i)$, $m_i=c_i^2\gamma_i-1$ ($\gamma_0=c_0=1$); multithermal onset $i_\star=4$, grid $\{\lambda_q\}_{q=1}^{N_\lambda}\subset[\lambda_{\max},0]$
+\Ensure Base-replica ($i=0$, $\ell_0=0$) trajectories enriched by rare barrier crossings from hotter rungs
+\Statex \textbf{tempered noise law:} $\bm{\epsilon}_j=m_i\bm{d}_j+c_i\sqrt{\nu_j}\,\bm{\xi}_j^{(i)}$ with carried score $\bm{d}_j=\nu_j\bm{u}_{j-1}\bm{R}_j$ ($\bm{d}_0=0$)
+\Statex \textbf{Radon--Nikodym path weight} ($c_i=1$): $\ell_i(\bm{\Omega})=\ln\frac{d\mu_0}{d\mu^{(i)}}(\bm{\Omega})=\sum_{j\in\mathcal{K}}\bigl(-m_i\bm{\epsilon}_j\cdot\bm{d}_j+\tfrac12 m_i^2\|\bm{d}_j\|^2\bigr)/\nu_j$
+\Statex \textbf{total bias \& Hamiltonian:} $B_i(\bm{\Omega})=V_i(s_L)-\mathbf{1}_{i\ge i_\star}\ln\frac{1}{N_\lambda}\sum_{q=1}^{N_\lambda}e^{\lambda_q\ell_i(\bm{\Omega})+\Delta f_q}$,\ \ $U_i(\bm{\Omega})=B_i(\bm{\Omega})+\ell_i(\bm{\Omega})$
 \For{$t=1,2,\dots,T$}
-  \State local move and $V_r.\Fn{Update}$ on every rung
-    \Comment{Alg.~1 loop body, with rung $r$'s kernel and bias}
-  \If{$t\bmod\texttt{exchange\_interval}=0$}
-    \For{neighbours $(r,r+1)$, $r\equiv m\pmod 2$}
-      \Comment{$m$ = sweep count: even/odd sweeps alternate}
-      \State pick walker $i$ on rung $r$ and walker $j$ on rung $r+1$
-      \State $\log a\gets\Phi_r(\mathcal X_i)+\Phi_{r+1}(\mathcal X_j)-\Phi_r(\mathcal X_j)-\Phi_{r+1}(\mathcal X_i)$
-        \Comment{rescored from stored noise}
-      \State \textbf{if} $\log\Fn{rand}()<\log a$ \textbf{then} swap $\mathcal X_i\leftrightarrow\mathcal X_j$
-        \Comment{whole path, noise included}
-    \EndFor
-    \State $m\gets m+1$
-  \EndIf
-  \State record every walker: $x_L$,\ \ $\log w\gets\Phi_r(\mathcal X)$
-    \Comment{pooled over rungs by SNIS / MBAR}
+  \State execute pCN shooting on standardized $\bm{\xi}_j^{(i)}=(\bm{\epsilon}_j-m_i\bm{d}_j)/(c_i\sqrt{\nu_j})$ and update $V_i$ (and running $\Delta f_q$ on $i\ge i_\star$)
+  \For{neighboring pairs $(i,j=i+1)$ in alternating even/odd sweep}
+    \State rescore $\Delta U_{ij}=U_i(\bm{\Omega}_i)+U_j(\bm{\Omega}_j)-U_i(\bm{\Omega}_j)-U_j(\bm{\Omega}_i)$ from stored $(\bm{\epsilon}_k\cdot\bm{d}_k,\|\bm{d}_k\|^2)$
+      \Comment{0 denoiser calls}
+    \State \textbf{if} $\ln\Fn{rand}()<\min(0,\Delta U_{ij})$ \textbf{then} swap whole paths $\bm{\Omega}_i\leftrightarrow\bm{\Omega}_j$
+  \EndFor
+  \State record base-replica ($i=0$) structures and bias epochs for epoch-MBAR / SNIS reconstruction
 \EndFor
 \end{algorithmic}
 \end{Palgo}}

@@ -1,41 +1,40 @@
-% Restore the figures-left / bullets-right summary layout.
-% One static closing slide, with compact acknowledgements below the bullets.
-% Official logo artwork and provenance: figures/intro/acknowledgements/.
-\begin{frame}[t]{In Summary .\ .\ .}
+% Frame 15: Summary and outlook. One bullet per click, each with its figure on the right; the bullets sit near the
+% vertical centre of the slide. Logo acknowledgements are commented out; the paper, code and data line stays.
+\begin{frame}[t]{Summary and Outlook: What Co-Folding Models Learn}
 
-\Pbox{0.025}{0.125}{0.345}{0.165}[c]{\pptpt{16}\textbf{MAP2K1 + FZC}}
-\Pimg{0.025}{0.165}{0.345}{0.555}{results/summary_mek1_map}
-\Pbox{0.025}{0.565}{0.345}{0.605}[c]{\pptpt{16}\textbf{EF-Tu: open GDP-like form}}
-\Pimg{0.025}{0.610}{0.345}{0.930}[trim=1520bp 150bp 0 100bp,clip]{paper/targets/cryptic_k03}
+\Pbox{0.030}{0.165}{0.565}{0.850}{\pptpt{19.5}%
+  \begin{itemize}\setlength{\itemsep}{7pt}
+    \item<1-> \idea{\textbf{Learned physics.}} Enhanced TPS uncovers a half-open EF-Tu intermediate absent from the training set, where adiabatic mapping places an energy minimum.
+    \item<2-> \issue{\textbf{Wrong statistical weights.}} Boltz-2 over-stabilizes its dominant states, and some states lack experimental or force-field support.
+    \item<3-> \textbf{Memorization.} With SuCOS as a collective variable, enhanced TPS measures the memorized share of an ensemble.
+    \item<4-> \textbf{Outlook.} Calibrate against a force field through on-policy training, to transform co-folding models into \idea{\textbf{Boltzmann generators}}.
+  \end{itemize}}%
 
-\Pbox{0.350}{0.140}{0.960}{0.655}{\pptpt{22}%
-  \begin{itemize}\setlength{\itemsep}{0.35em}
-    \item \textbf{Probe cofolding models like molecular simulations.}
-      Transition path sampling opens their landscapes to enhanced sampling.
-    \item \textbf{Evaluations:} Can we probe memorization/generalization?
-      Map a landscape along the SuCOS score from
-      \href{https://github.com/plinder-org/runs-n-poses}{\mbox{\textit{Runs N' Poses}}}.
-    \item \textbf{Post-training:} Can we fine-tune a cofolding model into a
-      Boltzmann generator? \textbf{Ongoing:} MLFF + Boltz-2.
-  \end{itemize}}
+% Right column: one figure per bullet, swapped on each click
+\Pbox<1|handout:1>{0.575}{0.170}{0.975}{0.225}[c]{\pptpt{18}\textbf{EF-Tu: an unseen intermediate}}%
+\Pimg<1|handout:1>{0.575}{0.235}{0.975}{0.800}{paper_v2/eftu_apo_disp_train}%
+\Pbox<2|handout:2>{0.575}{0.200}{0.975}{0.255}[c]{\pptpt{18}\textbf{Over-stabilized dominant states}}%
+\Pimg<2|handout:2>{0.575}{0.270}{0.975}{0.720}{paper_v2/summary_ledger_slide}%
+\Pbox<3-|handout:3>{0.575}{0.200}{0.975}{0.255}[c]{\pptpt{18}\textbf{8CJG: correct, far from the training set}}%
+\Pimg<3-|handout:3>{0.615}{0.275}{0.935}{0.720}{paper_v2/rnp_8cjg_pct}%
 
-% Acknowledgements occupy the space beneath the bullets, without a new slide.
-% The three original vector logos retain their aspect ratios.
-\Pimg{0.380}{0.685}{0.540}{0.773}{intro/acknowledgements/simons}
-\Pimg{0.575}{0.705}{0.805}{0.773}{intro/acknowledgements/mirror-axon}
-\Pimg{0.830}{0.701}{0.960}{0.773}{intro/acknowledgements/lambda}
+% Acknowledgements (logos) commented out per user request; uncomment to restore.
+% \Pimg{0.388}{0.700}{0.540}{0.780}{intro/acknowledgements/simons}%
+% \Pimg{0.575}{0.715}{0.805}{0.780}{intro/acknowledgements/mirror-axon}%
+% \Pimg{0.830}{0.711}{0.960}{0.780}{intro/acknowledgements/lambda}%
+% \Pbox{0.375}{0.790}{0.555}{0.848}[c]{\pptpt{12.5}%
+%   \href{https://wp.nyu.edu/sccpc/}{Simons Center, NYU}}%
+% \Pbox{0.565}{0.790}{0.815}{0.855}[c]{\pptpt{12.5}%
+%   \href{https://www.mirrorphysics.com/}{Mirror Physics: Axon access}\\
+%   initial code prototype}%
+% \Pbox{0.820}{0.790}{0.970}{0.855}[c]{\pptpt{12.5}%
+%   \href{https://lambda.ai/research}{Lambda Research}\\
+%   compute allocation}%
 
-\Pbox{0.365}{0.788}{0.555}{0.843}[c]{\pptpt{12}%
-  \href{https://wp.nyu.edu/sccpc/}{Simons Center, NYU}}
-\Pbox{0.565}{0.788}{0.815}{0.853}[c]{\pptpt{12}%
-  \href{https://www.mirrorphysics.com/}{Mirror Physics: Axon access}\\
-  to draft the initial code.}
-\Pbox{0.820}{0.788}{0.970}{0.853}[c]{\pptpt{12}%
-  \href{https://lambda.ai/research}{Compute Grant}\\
-  Small compute allocation.}
-
-\Pbox{0.365}{0.895}{0.960}{0.925}{\Pref
-  \textbf{Hasyim, M.R.} \textit{in prep (2026)}\quad
-  \href{https://muhammadhasyim.github.io/blog/tps-diffusion}{\color{blue}\underline{muhammadhasyim.github.io/blog/tps-diffusion}}}
+\Pdraw{\draw[black!14, line width=0.5pt] (0.030,0.872) -- (0.970,0.872);}%
+\Pbox{0.030}{0.884}{0.970}{0.960}[c]{\pptpt{13.5}%
+  \textbf{Hasyim, M.R.} \textit{What Do Co-Folding Models Learn? Insights from Enhanced TPS}, \href{https://arxiv.org/abs/2611.30062}{\textit{arXiv:2611.30062}} (2026)\\
+  Code: \href{https://github.com/muhammadhasyim/tps-cofolding}{\textcolor{blue}{\underline{github.com/muhammadhasyim/tps-cofolding}}}\quad
+  Data: \href{https://huggingface.co/datasets/muhammadhasyim/tps-cofolding-paper-data}{\textcolor{blue}{\underline{hf.co/datasets/muhammadhasyim/tps-cofolding-paper-data}}}}%
 
 \end{frame}

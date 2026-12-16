@@ -1,18 +1,31 @@
-% New (13 Oct): EF-Tu target page
-% Reveal the compact structure first, then its FES, then the other two basins.
-% Figure: the paper's fig_targets row for cryptic (tools/make_target_reveals.py).
-\begin{frame}[t]{Results: EF-Tu, the GTP-to-GDP Switch}
+% Frame 11: EF-Tu apo. One bullet per click, each with its figure; the force-field panel is masked until its bullet.
+\begin{frame}[t]{Nucleotide-Free EF-Tu: An Unseen Half-Open Intermediate}
 
-\Pimg<1-2>{0.020}{0.125}{0.980}{0.660}{paper/targets/cryptic_k01}
-\Pimg<3>{0.020}{0.125}{0.980}{0.660}{paper/targets/cryptic_k02}
-\Pimg<4->{0.020}{0.125}{0.980}{0.660}{paper/targets/cryptic_k03}
-% Withhold the FES and its leader on the first click; keep the structure fixed.
-\Pdraw<1>{\usebeamercolor{background canvas}%
-  \fill[bg] (0.227,0.125) rectangle (0.980,0.660);}
+% Clicks 1-2: landscape + model profile, then the force-field panel below the profile
+\Pimg<1-2|handout:1>{0.025}{0.250}{0.545}{0.950}{paper_v2/eftu_apo_land_string}%
+% the dU panel sits at x >= 145 pt, y >= 82 pt of the 266 x 160 pt panel (scale 0.887 on the slide);
+% its rotated axis label occupies x 128-145 pt from y = 72 pt down
+\Pmask<1|handout:0>{0.274}{0.500}{0.309}{0.814}%
+\Pmask<1|handout:0>{0.308}{0.534}{0.552}{0.814}%
+% Click 3: the three states
+\Pimg<3|handout:2>{0.035}{0.132}{0.535}{0.938}{paper_v2/eftu_apo_states_stacked}%
+% Click 4: distance to the nearest training structure (scaled so labels print near 10 pt)
+\Pimg<4-|handout:3->{0.061}{0.190}{0.510}{0.812}{paper_v2/eftu_apo_disp_train}%
 
-\Pbox<1>{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}\textbf{Basin 1} (${\approx}100\%$): the compact GTP-like form, 2.5\,\AA\ from 1EXM, effector helix intact, domains I and II 27.5\,\AA\ apart}
-\Pbox<2>{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}Three basins along the switch, without a nucleotide in the input (OPES Explore surface over the full swing range; the i.i.d.\ cell gives 8.6 and 10.5\,$k_BT$ for basins 2 and 3)}
-\Pbox<3>{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}\textbf{Basin 2} ($\Delta F=11.3\,k_BT$): half open. The effector helix has refolded into the $\beta$-hairpin of the GDP form; domain I has turned only 22$^\circ$}
-\Pbox<4->{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}\textbf{Basin 3} ($\Delta F=24.8\,k_BT$): the open GDP form, 1.5\,\AA\ from 1TUI; domain I turned 68$^\circ$, 38\,\AA\ from domain II. The effector refolds first, then the G domain swings away}
+\Pbox{0.562}{0.120}{0.974}{0.240}{\ABTbox{Nucleotide-Free EF-Tu}{Can co-folding find unseen states?}}%
+
+\Pbox{0.556}{0.262}{0.976}{0.940}{\pptpt{19.5}%
+  \begin{itemize}\setlength{\itemsep}{7pt}
+    \item<1-> \textbf{Three basins:} compact \textbf{1}, half-open \textbf{2} and open \textbf{3}, joined by a single string.
+    \item<2-> \textbf{Adiabatic mapping:} the ff14SB energy dips into a \idea{\textbf{minimum at the half-open state 2}}.
+    \item<3-> \textbf{Half-open state:} switch I has formed its GDP-like hairpin, while the G domain has turned only partway.
+    \item<4-> \textbf{Training set:} the open form lies within $3$\,\AA\ of training crystals, but state \textbf{2} has \idea{\textbf{no counterpart}}.
+  \end{itemize}}%
+
+% Click 5: white-out takeaway card
+\TakeCard<5|handout:4>{Key Takeaway: EF-Tu Apo}{%
+  {\pptpt{20.5}Boltz-2 connects the closed and open forms through an \textbf{unseen intermediate}\\
+   supported by force-field energetics:\par}\vspace{7pt}
+  {\pptpt{22}\idea{\textbf{more than a recall of the two crystal forms.}}\par}}%
 
 \end{frame}

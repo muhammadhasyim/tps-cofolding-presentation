@@ -4,15 +4,19 @@
 # ../_backup_jobtalk_allostery_20260929/.
 /*
 !/.gitignore
+!/AGENTS.md
 !/presentation.tex
 !/presentation.pdf
 !/presentation-short.tex
 !/presentation-short.pdf
+!/presentation-handout.tex
+!/presentation-handout.pdf
 !/jobtalk_allostery.pptx
 !/PORTING.md
 !/theme/
 !/slides/
 !/tools/
+/tools/__pycache__/
 !/reference/
 /reference/*
 !/reference/spec/
@@ -26,3 +30,5 @@
 !/figures/paper/agnostic/
 !/figures/paper/mek1_marginals/
 !/figures/paper/targets/
+!/figures/paper_v2/
+!/figures/caltech_v6/

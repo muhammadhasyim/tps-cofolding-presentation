@@ -1,14 +1,32 @@
-% New (13 Oct): the paper's Figure 2 (fig_agnostic): exploration against convergence on Boltz-2, pooled over the eight
-% targets, 11 Oct numbers. Panels appear one at a time (tools/make_agnostic_reveal.py).
-% Reveal order: 1 panel a, 2 panel b, 3 panel c.
-\begin{frame}[t]{Results: Biased Sampling Explores More, Converges More Slowly}
+% Frame 8: Exploration vs. Exploitation scaling laws and Pareto front; one panel and its one-line reading per click.
+\begin{frame}[t]{Exploration vs.\ Exploitation: Scaling Laws and Pareto Front}
 
-\Pimg<1>{0.030}{0.130}{0.970}{0.560}{paper/agnostic/agnostic_k00}
-\Pimg<2>{0.030}{0.130}{0.970}{0.560}{paper/agnostic/agnostic_k01}
-\Pimg<3->{0.030}{0.130}{0.970}{0.560}{paper/agnostic/agnostic_k02}
+% Shared 5-method legend strip across top
+\Pimg{0.055}{0.125}{0.945}{0.185}{paper_v2/tradeoff_legend}%
 
-\Pbox<1>{0.050}{0.620}{0.950}{0.900}[c]{\pptpt{19}\textbf{(a) Coverage of the support.} At 300 i.i.d.-round equivalents the median i.i.d.\ cell has visited 15\% of its target's support; Composite MetaD 24\%, OPES MetaD 33\%, Composite Explore 35\%, OPES Explore 46\%}
-\Pbox<2>{0.050}{0.620}{0.950}{0.900}[c]{\pptpt{19}\textbf{(b) Free-energy error} against the i.i.d.\ reference falls for every method, fastest for i.i.d.: at 300 equivalents 0.04 (i.i.d.), 0.06 (OPES MetaD), 0.10, 0.12 and 0.18\,$k_BT$}
-\Pbox<3->{0.050}{0.620}{0.950}{0.900}[c]{\pptpt{19}\textbf{(c) The trade-off} at 250 equivalents, against each target's i.i.d.\ cell: OPES MetaD gains 0.18 in coverage at 0.74 of the i.i.d.\ accuracy; OPES Explore gains 0.27 at 0.30; the composite methods lie inside the front}
+% Column A: Exploration Coverage
+\Pbox<1->{0.022}{0.205}{0.335}{0.262}[c]{\pptpt{20}\textbf{(A) Exploration Coverage}}%
+\Pimg<1->{0.035}{0.275}{0.321}{0.720}{paper_v2/tradeoff_colA}%
+\Pbox<1->{0.025}{0.745}{0.332}{0.930}[c]{\pptpt{18.5}Every enhanced-sampling method outpaces i.i.d.\ sampling, with its own scaling exponent.}%
+
+% Column B: Exploitation Error
+\Pbox<2->{0.344}{0.205}{0.656}{0.262}[c]{\pptpt{20}\textbf{(B) Exploitation Error}}%
+\Pimg<2->{0.357}{0.275}{0.643}{0.720}{paper_v2/tradeoff_colB}%
+\Pbox<2->{0.348}{0.745}{0.652}{0.930}[c]{\pptpt{18.5}The landscape error decays as $t^{-1/2}$ for every method.}%
+
+% Column C: Pareto Front at t = 1,000
+\Pbox<3->{0.664}{0.205}{0.978}{0.262}[c]{\pptpt{20}\textbf{(C) Pareto Front ($t{=}1{,}000$)}}%
+\Pimg<3->{0.680}{0.275}{0.962}{0.720}{paper_v2/tradeoff_colC}%
+\Pbox<3->{0.668}{0.745}{0.975}{0.930}[c]{\pptpt{18.5}The front trades a small rise in error for a large gain in coverage.}%
+
+\Pdraw<2->{\draw[black!14,line width=0.5pt] (0.340,0.205) -- (0.340,0.920);}%
+\Pdraw<3->{\draw[black!14,line width=0.5pt] (0.660,0.205) -- (0.660,0.920);}%
+
+% Click 4: theory takeaway, the hand-off to the results
+\TakeCard<4|handout:2>{Key Takeaway: Theory}{%
+  {\pptpt{20.5}\textbf{Exploration:} enhanced TPS scales as \idea{\textbf{$t^{d_s/4}$}} vs.\ \issue{\textbf{$(\ln t)^{d_s/2}$}} for i.i.d.;\\
+   landscape error decays as $t^{-1/2}$ for every method.\par}\vspace{7pt}
+  {\pptpt{20.5}\textbf{Pareto front:} OPES Explore gains wide coverage at minimal error cost.\par}\vspace{8pt}
+  {\pptpt{19.5}\textbf{Next:} learned landscapes against experiment and the force field.\par}}%
 
 \end{frame}

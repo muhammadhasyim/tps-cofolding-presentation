@@ -21,7 +21,7 @@
 \usepackage{mathtools}
 \usepackage{pgfplots,tikz}
 \pgfplotsset{compat=1.18}
-\usetikzlibrary{matrix,positioning,arrows,arrows.meta,fit,calc,shadows,fadings}
+\usetikzlibrary{matrix,positioning,arrows,arrows.meta,fit,calc,shadows,fadings,shapes.geometric}
 % Load the bundled font theme explicitly before a system Metropolis can select it.
 \usepackage{theme/beamerfontthememetropolis}
 \usetheme[progressbar=frametitle]{metropolis}
@@ -56,7 +56,7 @@
 \usepackage{etoolbox}
 \usepackage{xfp}
 
-\graphicspath{{figures/}{figures/pptx/}}
+\graphicspath{{figures/}{figures/pptx/}{figures/paper_v2/}{figures/caltech_v6/}}
 \setbeamertemplate{navigation symbols}{}
 % Beamer translates these bookmark labels; supply plain PDF strings.
 \pdfstringdefDisableCommands{\def\translate#1{#1}}
@@ -142,6 +142,57 @@
     \visible<#1>{\tikz\fill[pptwash,opacity=#2] (0,0) rectangle (\paperwidth,-\paperheight);}%
   \end{textblock}}
 
+% \Pmask<overlay>{x0}{y0}{x1}{y1}: zero-byte Metropolis background mask for panel-by-panel vector reveals.
+\NewDocumentCommand{\Pmask}{D<>{1-} m m m m}{%
+  \Pdraw<#1>{\usebeamercolor{background canvas}\fill[bg] (#2,#3) rectangle (#4,#5);}}
+
+% Caltech Deck v6 semantic colors, check/cross badges, and fixed-height emphasis block.
+\colorlet{IdeaBlue}{blue!80!black}
+\colorlet{IssueRed}{red!75!black}
+\newcommand{\idea}[1]{\textcolor{IdeaBlue}{#1}}
+\newcommand{\issue}[1]{\textcolor{IssueRed}{#1}}
+\newcommand{\Xmark}{\tikz[baseline=-0.55ex]{\draw[red!75!black, line width=1.2pt, line cap=round]
+  (-0.42ex,-0.42ex) -- (0.42ex,0.42ex) (-0.42ex,0.42ex) -- (0.42ex,-0.42ex);}}
+\newcommand{\Cmark}{\tikz[baseline=-0.55ex]{\draw[green!50!black, line width=1.2pt, line cap=round, line join=round, sharp corners]
+  (-0.48ex,0.02ex) -- (-0.12ex,-0.42ex) -- (0.52ex,0.48ex);}}
+% Emphasis box: natural height, so the box hugs its text (no fixed-height padding).
+\newcommand{\ABTbox}[2]{\begin{block}{\centering\pptpt{19.5}#1}
+  \pptpt{19}\centering #2\par
+\end{block}}
+% \KeyBox{text}: the in-column "Key Takeaway" box that closes a content slide.
+\newcommand{\KeyBox}[1]{\begin{block}{\centering\pptpt{20}Key Takeaway}
+  \pptpt{19.5}\centering #1\par
+\end{block}}
+% \TakeCard<overlay>[y]{title}{body}: wash the slide below the title bar and
+% centre a white card sized to its text (varwidth: natural width, lines broken by hand with \\).
+\usepackage{varwidth}
+\NewDocumentCommand{\TakeCard}{D<>{1-} O{0.535} m +m}{%
+  \Pdraw<#1>{%
+    \fill[black!2, opacity=0.90] (0,0.105) rectangle (1,1);
+    \node[draw=black!25, line width=0.7pt, fill=white, rounded corners=8pt,
+          inner xsep=16pt, inner ysep=12pt,
+          drop shadow={opacity=0.35, shadow xshift=1.2pt, shadow yshift=-1.2pt}] at (0.50,#2)
+      {\begin{varwidth}{0.86\paperwidth}\centering
+        {\pptpt{25}\textbf{#3}}\par\vspace{9pt}#4\par\end{varwidth}};}}
+% \PathWalk: a random walk in path space. Each dot is one whole denoising run
+% (drawn as a small trajectory); arrows are accepted shooting moves.
+\newcommand{\PathWalk}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center)]
+    \fill[IdeaBlue!5] (0,0) ellipse (3.75 and 1.10);
+    \draw[IdeaBlue!45, line width=0.6pt] (0,0) ellipse (3.75 and 1.10);
+    \node[font=\pptpt{14.5}, text=IdeaBlue!80!black] at (0,0.78) {path space};
+    \foreach \px/\py/\c in {-2.55/-0.05/black!45, -0.85/-0.18/IdeaBlue!55, 0.85/-0.05/IdeaBlue!75, 2.55/-0.18/IdeaBlue}{%
+      \begin{scope}[shift={(\px,\py)}]
+        \draw[\c, line width=1.0pt, line cap=round] (-0.48,0.0) .. controls (-0.26,0.26) and (-0.10,-0.26) .. (0.10,0.0)
+          .. controls (0.24,0.18) and (0.34,0.06) .. (0.46,0.10);
+        \fill[\c] (0.46,0.10) circle (1.7pt);
+      \end{scope}}
+    \foreach \xa/\xb in {-1.95/-1.40, -0.25/0.30, 1.45/2.00}{%
+      \draw[-{Stealth[length=4.5pt]}, IssueRed!85!black, line width=1.0pt] (\xa,0.22) to[bend left=40] (\xb,0.22);}
+    \node[font=\pptpt{14.5}, text=IssueRed!85!black] at (0,-0.68) {shooting moves (accept or reject)};
+  \end{tikzpicture}}
+\newcommand{\StateBadge}[1]{\tikz[baseline=(c.base)]\node[circle,draw=black!80,fill=white,line width=0.45pt,inner sep=0.7pt,minimum size=9.2pt,font=\pptpt{10.5}\bfseries](c){#1};}
+
 % pptx length-scale gradient (About Me): #581845 -> #900C3F -> #FF5733
 \definecolor{pptA}{HTML}{581845}
 \definecolor{pptB}{HTML}{900C3F}
@@ -153,11 +204,10 @@
 \newcommand{\Pref}{\pptpt{10}}
 \newcommand{\me}{\textbf{Hasyim}}
 
-\title{Transition Path Sampling for Probing Conformational Ensembles\texorpdfstring{\\}{ }in Co-Folding Models}
-\subtitle{Simons Center Postdoctoral Research Symposium}
-\date{October 16, 2026}
+\title{What Do Co-Folding Models Learn?\texorpdfstring{\\}{ }Insights from Enhanced Transition Path Sampling}
+\date{2026}
 \author{Muhammad R.~Hasyim}
-\institute{The Simons Center for Computational Physical Chemistry,\\ New York University, New York, NY 10003}
+\institute{Prescient-1/de novo Journal Club}
 
 % ---------------------------------------------------------------------------
 % Algorithm boxes (slides 11-13 and the replica-exchange slide), typeset in

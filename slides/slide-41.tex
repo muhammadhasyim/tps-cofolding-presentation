@@ -1,18 +1,30 @@
-% New (13 Oct): MAP2K1-FZC target page
-% Reveal the overall structure first, then its FES, then the two basin close-ups.
-% Figure: the paper's fig_targets row for mek1 (tools/make_target_reveals.py).
-\begin{frame}[t]{Results: MAP2K1 with FZC, a Ring Turns}
+% Frame 9: MAP2K1-FZC. One bullet per click, each with the figure it reads from; closes on a white takeaway card.
+\begin{frame}[t]{MAP2K1 with FZC: A Second Pose Without Force-Field Support}
 
-\Pimg<1-2>{0.020}{0.125}{0.980}{0.660}{paper/targets/mek1_k01}
-\Pimg<3>{0.020}{0.125}{0.980}{0.660}{paper/targets/mek1_k02}
-\Pimg<4->{0.020}{0.125}{0.980}{0.660}{paper/targets/mek1_k03}
-% Withhold the FES and its leader on the first click; keep the structure fixed.
-\Pdraw<1>{\usebeamercolor{background canvas}%
-  \fill[bg] (0.247,0.125) rectangle (0.980,0.660);}
+% Left: one figure per click (landscape scaled so its labels print near the 9.5 pt body text)
+\Pimg<1|handout:1>{0.088}{0.200}{0.482}{0.725}{paper_v2/mek1_landscape}%
+\Pimg<2|handout:2>{0.040}{0.145}{0.530}{0.515}{paper_v2/mek1_states_a}%
+\Pimg<2|handout:2>{0.040}{0.525}{0.530}{0.895}{paper_v2/mek1_states_b}%
+\Pimg<3|handout:0>{0.025}{0.250}{0.545}{0.730}{paper_v2/mek1_string_top}%
+\Pimg<4|handout:3>{0.025}{0.250}{0.545}{0.730}{paper_v2/mek1_string_full}%
+\Pimg<5-|handout:4->{0.020}{0.245}{0.550}{0.865}{paper_v2/mek1_amine_stage}%
 
-\Pbox<1>{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}FZC alone in the ATP site (7XLP). No sample of any cell leaves the pocket}
-\Pbox<2>{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}Two basins; in both FZC sits in the ATP site, hydrogen-bonded to the hinge (Glu144, Met146). They differ only at the terminal aminocyclohexyl ring}
-\Pbox<3>{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}\textbf{Basin 1} (92\%, the crystal pose, 0.5\,\AA): ring anti, torsion 167$^\circ$; the amine hydrogen-bonds Ser194 and Asn195}
-\Pbox<4->{0.050}{0.700}{0.950}{0.920}[c]{\pptpt{19}\textbf{Basin 2} (7.6\%, $\Delta F=2.5\,k_BT$): the ring turns 61$^\circ$ about the O--C ether bond and carries its amine 3.5\,\AA\ across the site, to Ser150 and Asp152. Nothing else moves by more than 0.2\,\AA}
+% Right: the question, then one bullet per click
+\Pbox{0.562}{0.120}{0.974}{0.240}{\ABTbox{Two Sampled Poses}{Alternate binding mode or artifact?}}%
+
+\Pbox{0.556}{0.262}{0.976}{0.940}{\pptpt{19.5}%
+  \begin{itemize}\setlength{\itemsep}{7pt}
+    \item<1-> \textbf{Two poses:} the crystal pose \textbf{1} ($92\%$ chance) and pose \textbf{2} ($7.9\%$).
+    \item<2-> \textbf{Pose 2:} the ring rotates about its ether linkage, carrying the amine toward Ser150 and Asp152.
+    \item<3-> \textbf{String:} connects the two poses over a saddle \textcolor{IssueRed}{$\ddagger$}.
+    \item<4-> \textbf{Adiabatic mapping:} $\Delta U$ shows \issue{\textbf{neither the saddle nor the second minimum}}.
+    \item<5-> \textbf{Training set:} the amine of pose \textbf{2} occupies a site that \issue{\textbf{training ligands often fill}}.
+  \end{itemize}}%
+
+% Click 6: white-out takeaway card
+\TakeCard<6|handout:5>{Key Takeaway: MAP2K1}{%
+  {\pptpt{20.5}Neither the force field nor experiment supports pose \textbf{2}.\par}\vspace{6pt}
+  {\pptpt{20.5}It joins the crystal pose to a polar site familiar from the \textbf{training set}:\par}\vspace{6pt}
+  {\pptpt{22}\issue{\textbf{a likely hallucinated pose.}}\par}}%
 
 \end{frame}

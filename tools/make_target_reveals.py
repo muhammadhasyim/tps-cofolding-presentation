@@ -85,6 +85,10 @@ def make(t: str) -> None:
         REAL_SAVEFIG(fig, path, dpi=DPI, facecolor="white")
         white_to_alpha(path)
     plt.close(fig)
+    from incremental_layers import make_incremental_sequence
+
+    start_step = 1 if t in ("mek1", "cryptic") else 0
+    make_incremental_sequence([OUT / f"{t}_k{step:02d}.png" for step in range(start_step, len(groups) + 1)])
     print(f"{t}: {len(groups)} insets, {[groups[j]['spec']['stem'] for j in order]}", flush=True)
 
 

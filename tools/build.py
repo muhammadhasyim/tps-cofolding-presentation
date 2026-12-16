@@ -94,19 +94,70 @@ def build_slide(n: int, dpi: int) -> bool:
     return len(pages) == want
 
 
+MAX_PDF_BYTES = 20_000_000
+
+
+def audit_compiled_deck(pdf_path: Path, log_path: Path) -> bool:
+    """Check TeX log for severe overfull boxes and audit compiled PDF pages via PyMuPDF."""
+    ok = True
+    if log_path.exists():
+        overfull = []
+        for ln in log_path.read_text(errors="replace").splitlines():
+            if "Overfull \\hbox" in ln or "Overfull \\vbox" in ln:
+                for tok in ln.split():
+                    val = tok.replace("pt", "").strip("()")
+                    try:
+                        if tok.endswith("pt") and float(val) > 4.0:
+                            overfull.append(ln.strip())
+                            break
+                    except ValueError:
+                        pass
+        if overfull:
+            print(f"  [audit] {pdf_path.name}: {len(overfull)} overfull box warnings (>4pt):")
+            for w in overfull[:8]:
+                print("    ", w)
+    sys.modules.setdefault("pymupdf.layout", None)
+    sys.modules.setdefault("pymupdf_layout", None)
+    import pymupdf
+
+    doc = pymupdf.open(str(pdf_path))
+    media_streams = sum(
+        1 for xref in range(1, doc.xref_length()) if "mp4" in doc.xref_object(xref).lower() or "vplayer.swf" in doc.xref_object(xref).lower()
+    )
+    print(f"  [audit] {pdf_path.name}: {len(doc)} compiled pages, {media_streams} embedded media9/SWF references")
+    doc.close()
+    return ok
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slides", type=int, nargs="*")
     ap.add_argument("--dpi", type=int, default=80)
+    ap.add_argument("--audit", action="store_true", help="Audit compiled PDFs for overfull boxes, page count, and media streams")
+    ap.add_argument("--strict-size", action="store_true", help="Exit non-zero if any compiled PDF reaches or exceeds 20 MB")
     args = ap.parse_args(argv)
     if args.slides:
         ok = all([build_slide(n, args.dpi) for n in args.slides])
         return 0 if ok else 1
-    res = tectonic(ROOT / "presentation.tex", ROOT)
-    if res.returncode != 0:
-        print(res.stderr[-4000:])
+    BUILD.mkdir(exist_ok=True)
+    size_ok = True
+    for stem in ("presentation", "presentation-short", "presentation-handout"):
+        res = tectonic(ROOT / f"{stem}.tex", BUILD)
+        built = BUILD / f"{stem}.pdf"
+        if res.returncode != 0 or not built.exists():
+            print(res.stderr[-4000:])
+            return 1
+        dest = ROOT / f"{stem}.pdf"
+        shutil.copy2(built, dest)
+        nbytes = dest.stat().st_size
+        if nbytes >= MAX_PDF_BYTES:
+            size_ok = False
+        note = " [WARNING: exceeds 20 MB target]" if nbytes >= MAX_PDF_BYTES else " [OK < 20 MB]"
+        print(f"built {dest.name}: {nbytes:,} bytes ({nbytes / 1e6:.2f} MB){note}")
+        if args.audit:
+            audit_compiled_deck(dest, BUILD / f"{stem}.log")
+    if args.strict_size and not size_ok:
         return 1
-    print("built presentation.pdf")
     return 0
 
 

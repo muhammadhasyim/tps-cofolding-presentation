@@ -229,3 +229,35 @@ below, substituting `presentation-short.tex`, then copy
   build with `mkdir -p build`, then run
   `xelatex -interaction=nonstopmode -halt-on-error -output-directory=build presentation.tex`
   twice and copy `build/presentation.pdf` to `presentation.pdf`.
+
+## Final manuscript, Caltech Deck v6 style, and 27-figure SI update (2026-12-16)
+
+The deck is synchronized with the completed Boltz-2 manuscript
+(*What Do Co-Folding Models Learn? Insights from Enhanced Transition Path Sampling*)
+and its 27-figure Supplementary Information, adopting the visual pedagogy and
+whitespace discipline of `caltech-presentation` (`Deck v6`):
+
+* Submodule location renamed from `talks/jobtalk_allostery` to
+  `talks/tps-cofolding-presentation`.
+* Shared 15-frame main talk (`presentation.tex` and `presentation-short.tex` via
+  `\MainTalkOnly`), opening with the `Deck v6` bio-thrust motivation straight into
+  the Runs N' Poses generalization puzzle (`slide-02-motivation.tex`), a full-size
+  Molecular Dynamics segue (`slide-03-why-tps.tex`), and inline native-TikZ
+  step-by-step diffusion shooting with the noise-space tube proposal
+  (`slide-04-tps-shooting.tex`, `tps-crutch.tex`), followed by enhanced TPS theory,
+  3-column `1:1` slide-redrawn CVs, pathways, and scaling laws, progressive 2-column
+  stage reveals for MAP2K1--FZC and the EF-Tu 5-state cycle plus three zoom-ins
+  (Apo, Nucleotides, Aurodox), the 3-axis Interpretability and Evaluations triad with
+  Runs N' Poses `% SuCOS` landscapes (`slide-67-rnp-sucos.tex`), and a single combined
+  Summary, Outlook, and Acknowledgements slide (`slide-26.tex`).
+* Backup appendix slides (`slide-11` through `slide-b13-aurodox-branches`) are kept on
+  disk in `slides/` and commented out at the bottom of `presentation.tex` so the
+  compiled deck stays lean and focused on the 15-frame main talk.
+* Slide-proportioned figures with transparent outer canvases (blended to Metropolis
+  `#FAFAFA` with zero floating `#FFFFFF` cards) are generated deterministically by:
+  1. `/scratch/mh7373/tps-cofolding/.pixi/envs/default/bin/python tools/import_caltech_v6_assets.py`
+  2. `/scratch/mh7373/tps-cofolding/.pixi/envs/default/bin/python tools/extract_slide_panels.py`
+  3. `/scratch/mh7373/tps-cofolding/.pixi/envs/default/bin/python tools/make_paper_slide_figures.py`
+* Both compiled PDFs follow the `< 20 MB` (`20,000,000` bytes) compilation rule
+  in `AGENTS.md`. Build and verify both decks with:
+  `/scratch/mh7373/tps-cofolding/.pixi/envs/default/bin/python tools/build.py --audit --strict-size`.

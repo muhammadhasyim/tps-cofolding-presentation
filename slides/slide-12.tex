@@ -1,27 +1,21 @@
-% pptx slide 15 (presented 12): Example: Probing Boltz-2 with OPES.
-% Algorithm 2, typeset natively (the pptx has a picture of it), corrected
-% against the code (evaluation/tps/loop.py): there is no Reactive / InBasin
-% rejection, and the prefix kept is x_0..x_k (the suffix regrows from x_k).
-% The pathwise-MH correction (off by default) is left out. No animations.
-\begin{frame}[t]{Example: Probing Boltz-2 with OPES}
-\Pbox{0.080}{0.200}{0.920}{0.930}{%
-\begin{Palgo}{2}{\Fn{ShootMove}: one forward-shooting Metropolis step}
+% Backup Algorithm 2: Preconditioned Crank-Nicolson (pCN) Shooting Move (theory.tex Eqs. 6-10).
+\begin{frame}[t]{Backup: Algorithm 2 (pCN Noise-Space Shooting Move)}
+\Pbox{0.065}{0.165}{0.935}{0.930}{%
+\begin{Palgo}{2}{\Fn{PCNShootMove}: reversible Gaussian shooting on noisy steps $\mathcal{K}$}
 \begin{algorithmic}[1]
-\Require current path $\mathcal X=(x_0,\dots,x_L)$ on the ladder $(\sigma_0,\dots,\sigma_L)$;
-  OPES bias $V$; CV $s$; shoot restriction $\phi=\texttt{shoot\_min\_frac}$
-\State $k\sim\Fn{Uniform}\{\max(1,\lceil\phi(L-1)\rceil),\dots,L-1\}$
-  \Comment{shooting point (larger $k$ = smaller perturbation)}
-\State $(x'_{k+1},\dots,x'_L)\gets\Fn{ForwardShoot}(x_k,k)$
-  \Comment{re-integrate $\sigma_k\to\sigma_L$ with fresh noise}
-\State $\mathcal X'\gets(x_0,\dots,x_k)\oplus(x'_{k+1},\dots,x'_L)$
-  \Comment{splice retained prefix + new suffix}
-\State $s_{\mathrm{old}}\gets s(x_L)$;\ \ $s_{\mathrm{new}}\gets s(x'_L)$
-\State $\log a\gets-\bigl[V(s_{\mathrm{new}})-V(s_{\mathrm{old}})\bigr]/k_BT$
-  \Comment{path probabilities cancel: only the OPES bias is left}
-\State $\mathrm{acc}\gets\bigl[\log\Fn{rand}()<\log a\bigr]$
-  \Comment{accept with prob.\ $\min(1,e^{\log a})$}
-\State \Return $\mathcal X',\ \mathrm{acc}$
-  \Comment{same acceptance for \Fn{ReshuffleMove} and \Fn{PCNMove}}
+\Require current inputs $\bm{\Omega}=(\bm{x}_0,\{\bm{\xi}_j\}_{j\in\mathcal{K}})$, trajectory $\bm{X}=(\bm{x}_0,\dots,\bm{x}_L)$, fixed bias $V$, correlation $\rho$, index law $\pi_k$
+\State sample shooting index $k\sim\pi_k$ on $\mathcal{K}$
+  \Comment{retain prefix $\bm{x}_{\le k}$ and standardized noises $\bm{\xi}_{<k}$}
+\For{$j\in\mathcal{K},\ j\ge k$}
+  \State draw $\bm{z}_j\sim\mathcal{N}(0,I)$;\ \ set $\bm{\xi}_j'\gets\rho\bm{\xi}_j+\sqrt{1-\rho^2}\,\bm{z}_j$
+    \Comment{rotation by $\theta=\arccos\rho$ preserves $\mathcal{N}(0,I)$}
+\EndFor
+\State re-integrate suffix $\bm{x}_{k+1}',\dots,\bm{x}_L'$ from $\bm{x}_k$ via Boltz-2 Kabsch-aligned reverse-SDE step with $\bm{\epsilon}_j'=\sqrt{\nu_j}\,\bm{\xi}_j'$
+\State $s_L\gets s(\bm{x}_L)$;\ \ $s_L'\gets s(\bm{x}_L')$
+\State $\log a\gets V(s_L)-V(s_L')$
+  \Comment{bivariate Gaussian symmetry cancels $\mu_0(d\bm{\Omega}')Q(\bm{\Omega}',d\bm{\Omega})/[\mu_0(d\bm{\Omega})Q(\bm{\Omega},d\bm{\Omega}')]=1$}
+\State $\mathrm{acc}\gets\bigl[\ln\Fn{rand}()<\min(0,\log a)\bigr]$
+\State \Return $(\bm{\Omega}',\bm{X}',\mathrm{acc})$
 \end{algorithmic}
 \end{Palgo}}
 \end{frame}

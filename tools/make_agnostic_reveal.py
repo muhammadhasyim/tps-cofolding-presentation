@@ -45,6 +45,9 @@ def main() -> None:
         safe = np.where(alpha > 1e-3, alpha, 1.0)[..., None]
         rgb = np.where(alpha[..., None] > 1e-3, (b - (1.0 - safe)) / safe, 0.0)
         Image.fromarray((np.dstack([np.clip(rgb, 0, 1), alpha]) * 255).round().astype(np.uint8), "RGBA").save(out)
+    from incremental_layers import make_incremental_sequence
+
+    make_incremental_sequence([OUT / f"agnostic_k{k:02d}.png" for k in range(3)])
     base.with_suffix(".png").unlink()
     print("done", (w, h))
 

@@ -1,0 +1,29 @@
+% Backup B5: Complete Collective Variable Assignment Table (SI Table S1, anc/si_cvs.tex).
+\begin{frame}[t]{Backup: Target Collective Variables and Reweighted Projection Planes}
+
+\Pbox{0.025}{0.130}{0.975}{0.930}{\pptpt{12.4}%
+\centering
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Target} & $\bm{s_1}$ & $\bm{s_2}$ & \textbf{Atom sets ($\mathcal{M}\mid\mathcal{A}$, lengths in \AA)} \\
+\midrule
+Chignolin & $d_{\mathrm{Asp3N\text{--}Gly7O}}$ & $d_{\mathrm{Asp3N\text{--}Thr8O}}$ & Named backbone H-bond donor/acceptors \\
+Src kinase & $\mathrm{RMSD}^{\mathrm{2SRC}}_{\mathrm{act}\mid\mathrm{core}}$ & $\mathrm{RMSD}^{\mathrm{1Y57}}_{\mathrm{act}\mid\mathrm{core}}$ & $\alpha$C + activation loop ($53$ C$\alpha$) $\mid$ kinase core ($202$ C$\alpha$) \\
+MAP2K1--FZC & $\mathrm{RMSD}^{\mathrm{7XLP}}_{\mathrm{FZC}}$ & $d_{\mathrm{pocket}}$ & FZC ($33$ heavy, soft-min) $\mid$ $4$\,\AA\ site ($19$ res.); $6$\,\AA\ pocket ($37$ res.) \\
+p38$\alpha$ + 4-FPP ($\pm$ SB2) & $\mathrm{RMSD}^{\mathrm{3HVC,ATP}}_{\mathrm{4FPP}}$ & $\mathrm{RMSD}^{\mathrm{3HVC,lip}}_{\mathrm{4FPP}}$ & 4-FPP ($18$ heavy) $\mid$ ATP site ($11$ res.) \& lipid pocket ($13$ res.) \\
+p38$\alpha$--SB203580 (matrix) & $\mathrm{RMSD}^{\mathrm{1A9U}}_{\mathrm{SB2}}$ & $N_c$ & SB203580 ($27$ heavy, $8$ orderings); PLUMED $r_0=3.5$\,\AA\ contacts \\
+EF-Tu (nucleotide-free) & $\mathrm{RMSD}^{\mathrm{1EXM}}_{\mathrm{poc}\mid\mathrm{G}}$ & $R_g$ & $30$-res.\ aurodox pocket $\mid$ G domain (res.\ $6$--$198$); all-heavy $R_g$ \\
+\midrule
+EF-Tu liganded (\textbf{biased}) & $\mathrm{RMSD}^{\mathrm{1TUI}}_{\mathrm{I}\mid\mathrm{II,III}}$ & $\mathrm{RMSD}^{\mathrm{1EXM}}_{\mathrm{I}\mid\mathrm{II,III}}$ & Domain I (res.\ $1$--$210$) $\mid$ domains II--III (res.\ $211$--$403$) \\
+\quad projected: GppNHp & $\mathrm{RMSD}^{\mathrm{1TUI}}_{\mathrm{sw}\mid\mathrm{I}}$ & $\mathrm{RMSD}^{\mathrm{1EXM}}_{\mathrm{sw}\mid\mathrm{I}}$ & Switch I (res.\ $45$--$61$) $\mid$ domain I \\
+\quad projected: Phe-tRNA & $\mathrm{RMSD}^{\mathrm{1EXM}}_{\mathrm{I}\mid\mathrm{II,III}}$ & $\mathrm{RMSD}^{\mathrm{1TTT}}_{\mathrm{tRNA}\mid\mathrm{prot}}$ & Domain I $\mid$ II--III; tRNA ($76$ P atoms) $\mid$ all $403$ protein C$\alpha$ \\
+\quad projected: GDP & $\mathrm{RMSD}^{\mathrm{1EXM}}_{\mathrm{I}\mid\mathrm{II,III}}$ & $\mathrm{RMSD}^{\mathrm{1EXM}}_{\mathrm{sw}\mid\mathrm{I}}$ & Domain-I swing paired with switch-I refolding \\
+\quad projected: GDP + aurodox & $\mathrm{RMSD}^{\mathrm{1HA3}}_{\mathrm{poc}\mid\mathrm{G}}$ & $\mathrm{RMSD}^{\mathrm{1HA3}}_{\mathrm{aur}}$ & Aurodox pocket $\mid$ G domain; aurodox ($58$ heavy) $\mid$ $23$-res.\ site \\
+\midrule
+Runs N' Poses (8A3A/8CJG/8C3U) & $\mathrm{SuCOS}(\bm{x})$ & $\mathrm{RMSD}^{\mathrm{xtal}}_{L}$ & KYR, UV3, T9C heavy atoms; nearest pre-cutoff training ligand $k$ \\
+\bottomrule
+\end{tabular}}
+
+\end{frame}

@@ -1,0 +1,39 @@
+% Frame 4: Step-by-Step Diffusion-Trajectory Shooting (Caltech Deck v6 `tps_crutch` stages 1-4 + Tube Proposal, \pptpt{20} bullets!).
+\input{slides/tps-crutch.tex}
+\begin{frame}[t]{Transition Path Sampling in Co-Folding Diffusion Trajectories}
+
+% Left column: Ensemble Point of View + Noise-Space Tube Proposal card + \pptpt{20} terse bullets
+\Pbox{0.036}{0.120}{0.462}{0.332}{\ABTbox{Ensemble Point of View}{What do co-folding models learn?\\Do their ensembles resemble\\\idea{\textbf{physical statistical ensembles}}?}}%
+
+\Pbox<2->{0.036}{0.356}{0.462}{0.520}{%
+  \begin{block}{\centering\pptpt{19.5}Tube Proposal}
+    \centering\pptpt{19.5} $\bm{\xi}_j' = \rho\bm{\xi}_j + \sqrt{1-\rho^2}\,\bm{z}_j\;\; (j\ge k)$
+  \end{block}}%
+
+\Pbox<2->{0.032}{0.542}{0.464}{0.945}{\pptpt{19.8}%
+  \begin{itemize}\setlength{\itemsep}{8pt}
+    \item<2-> \textbf{Shooting move:} regenerate the path beyond step $k$ with perturbed noises.
+    \item<3-> \idea{\textbf{Detailed balance}} makes $p_\theta(\bm{x}_L\mid\bm{c})$ the \idea{\textbf{stationary distribution}} of the chain.
+    \item<4-> \textbf{Enhanced TPS:} bias terminal CVs and \idea{\textbf{reweight}} to the model landscape:\\[3pt]
+      \hspace*{1.2em}\idea{$\bm{F_\theta(\bm{s}) = -\ln p_\theta(\bm{s})}$}.
+  \end{itemize}}%
+
+% Right column: Deck v6 step-by-step diffusion branching diagram (`tps_crutch` stages 1..4)
+\Pbox{0.482}{0.120}{0.970}{0.250}[c]{\pptpt{18}\textbf{Enhanced transition path sampling (TPS):} probe the \idea{\textbf{conformational ensembles}} learned by co-folding models\\[2pt]\pptpt{15.5}Hasyim, \href{https://arxiv.org/abs/2611.30062}{\textit{arXiv:2611.30062}} (2026)}%
+
+\Pbox<1|handout:0>{0.490}{0.268}{0.970}{0.902}[c]{\TPSCrutchStage{1}}%
+\Pbox<2|handout:0>{0.490}{0.268}{0.970}{0.902}[c]{\TPSCrutchStage{2}}%
+\Pbox<3|handout:0>{0.490}{0.268}{0.970}{0.902}[c]{\TPSCrutchStage{3}}%
+\Pbox<4-|handout:1->{0.490}{0.268}{0.970}{0.902}[c]{\TPSCrutchStage{4}}%
+
+\Pbox<4->{0.486}{0.728}{0.756}{0.890}[c]{\pptpt{17.5}\textbf{Enhanced sampling, e.g.,\\umbrella sampling,\\metadynamics, OPES\\[2pt]$\bm{\longrightarrow}$ co-folding models}}%
+
+\Pbox{0.485}{0.915}{0.962}{0.970}[r]{\pptpt{10.5}Diagram after Tang, \textit{arXiv:2603.18992} (2026); TPS: Bolhuis, \textit{et al.} (2002).}%
+
+\TakeCard<5|handout:2>{Key Idea: TPS in Co-Folding}{%
+  {\pptpt{20.5}TPS is a Metropolis--Hastings \idea{\textbf{random walk in path space}}: each shooting\\
+   move regenerates the end of the current path, then accepts or rejects it.\par}\vspace{7pt}
+  {\pptpt{20.5}Enhanced sampling reaches \issue{\textbf{rare states}};\\
+   \idea{\textbf{reweighting recovers the learned distribution.}}\par}}%
+
+\end{frame}

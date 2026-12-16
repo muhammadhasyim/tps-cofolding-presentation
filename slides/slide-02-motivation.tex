@@ -1,0 +1,65 @@
+% Frame 2: Fast Motivation -> Promise of Deep Learning -> Runs N' Poses Generalization Puzzle -> Ensemble Point of View.
+\newcommand{\CFtile}[1]{\tikz[baseline=(t.center)]\node[draw=black!18, fill=white, rounded corners=3pt, minimum width=2.08cm,
+  minimum height=1.06cm, text width=1.94cm, inner sep=1.5pt, align=center, font=\sffamily\bfseries\pptpt{17}](t){#1};}
+\newcommand{\CFcollage}{%
+  \setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{0}%
+  \begin{tabular}{ccc}
+    \CFtile{\includegraphics[height=0.62cm]{caltech_v6/logos/alphafold3_header_crop.jpg}\\[1pt]\pptpt{13}AlphaFold3} &
+    \CFtile{\includegraphics[width=1.80cm]{caltech_v6/logos/boltz2_wordmark.png}} &
+    \CFtile{\includegraphics[width=1.80cm]{caltech_v6/logos/openfold_logo.png}\\[1pt]\pptpt{13}OpenFold3}\\[7pt]
+    \CFtile{\includegraphics[width=1.85cm]{caltech_v6/logos/chai_discovery_logo.png}\\[3pt]\pptpt{13}Chai-1} &
+    \CFtile{\pptpt{18}Protenix\\[1pt]{\mdseries\pptpt{11.5}ByteDance}} &
+    \CFtile{\includegraphics[width=1.15cm]{caltech_v6/logos/ipd_logo_uw_color_2025.png}\\[1pt]\pptpt{12}RoseTTAFold\\[-2pt]All-Atom}\\[7pt]
+    \CFtile{\includegraphics[width=1.85cm]{caltech_v6/logos/paddlehelix_logo.png}\\[3pt]\pptpt{13}HelixFold3} &
+    \CFtile{\includegraphics[width=1.75cm]{caltech_v6/logos/isomorphic_labs_wordmark.pdf}\\[3pt]\pptpt{13}IsoDDE} &
+    \CFtile{\includegraphics[height=0.40cm]{caltech_v6/logos/iambic_logo.pdf}\\[2pt]\pptpt{13}NeuralPLexer3}
+  \end{tabular}}
+\newcommand{\CFmini}{%
+  \tikz[baseline=(b.center)]{\node[draw=black!18, fill=white, rounded corners=3pt, inner sep=2.2pt](b){%
+    \includegraphics[height=0.44cm]{caltech_v6/logos/alphafold3_header_crop.jpg}\hspace{3pt}%
+    \raisebox{0.10cm}{\includegraphics[width=1.08cm]{caltech_v6/logos/boltz2_wordmark.png}}\hspace{3pt}%
+    \raisebox{0.08cm}{\includegraphics[width=1.22cm]{caltech_v6/logos/openfold_logo.png}}\hspace{2pt}\raisebox{0.12cm}{\sffamily\bfseries\pptpt{13}+6}};}}
+\newcommand{\StateCell}[6]{%
+  \Pimg<#6>{#1}{#2}{\fpeval{#1+0.242}}{\fpeval{#2+0.285}}{caltech_v6/states/#3}%
+  \Pbox<#6>{#1}{\fpeval{#2+0.292}}{\fpeval{#1+0.242}}{\fpeval{#2+0.390}}[c]{\pptpt{16}#4\\[0pt]\pptpt{11.5}#5}}
+
+\begin{frame}[t]{Motivation: Biomolecular Ensembles and Co-Folding}
+
+% Top-left progression: one box per click (boxes hug their text).
+\Pbox<1-4|handout:1>{0.036}{0.120}{0.466}{0.338}{\ABTbox{Biomolecular Ensembles}{Biomolecules populate \idea{\textbf{conformational states}}\\with probabilities set by statistical mechanics.}}%
+\Pbox<5|handout:2>{0.036}{0.120}{0.466}{0.338}{\ABTbox{Deep Generative Models}{Sampling with MD is \issue{\textbf{costly}} for large complexes,\\motivating \idea{\textbf{deep generative models}}.}}%
+\Pbox<6-7|handout:0>{0.036}{0.120}{0.466}{0.338}{\ABTbox{Generalization Puzzle}{Successful predictions rely on\\\issue{\textbf{similarity to the training set}}.}}%
+\Pbox<8-|handout:3>{0.036}{0.120}{0.466}{0.338}{\ABTbox{Ensemble Point of View}{What do co-folding models learn?\\Do their ensembles resemble\\\idea{\textbf{physical statistical ensembles}}?}}%
+
+% Clicks 1-4 left below: one sentence per ensemble, each with its structure on the right
+\Pbox<1-4|handout:1>{0.040}{0.330}{0.466}{0.940}{\pptpt{19.5}%
+  \begin{itemize}\setlength{\itemsep}{8pt}
+    \item<1-> \textbf{Kinases:} inhibitors select the DFG-in or the DFG-out state of the activation loop.
+    \item<2-> \textbf{Antibodies:} one antibody binds different antigens through different CDR conformations.
+    \item<3-> \textbf{Intrinsically disordered proteins:} described only by a conformational ensemble.
+    \item<4-> \textbf{tRNA:} distorts into the A/T state when EF-Tu delivers it to the ribosome.
+  \end{itemize}}%
+
+% Click 5 left below: 9-model co-folding collage
+\Pbox<5|handout:2>{0.036}{0.360}{0.466}{0.800}[c]{\CFcollage}%
+\Pbox<5|handout:2>{0.036}{0.818}{0.466}{0.885}[c]{\pptpt{17}Co-folding models released to date}%
+
+% Clicks 6-9 left below: one line per click, each with the benchmark plot it reads from
+\Pbox<6-|handout:3>{0.038}{0.370}{0.466}{0.450}{\CFmini\hspace{6pt}{\pptpt{19.5}\textbf{Co-folding}}}%
+\Pbox<6-|handout:3>{0.038}{0.480}{0.466}{0.570}{\pptpt{19.5}\Cmark\ \textbf{Accurate} for training-like ligands}%
+\Pbox<7-|handout:3>{0.038}{0.585}{0.466}{0.675}{\pptpt{19.5}\Xmark\ \issue{\textbf{Wrong poses}} for dissimilar ligands}%
+\Pbox<9-|handout:3>{0.038}{0.705}{0.466}{0.940}{\pptpt{19.5}%
+  \idea{\textbf{$\bm{\longrightarrow}$ Sample the full ensemble $p_\theta(\bm{x}\mid\bm{c})$}}\\[3pt]
+  \pptpt{18.5}including rare states}%
+
+% Clicks 1-4 right: four ensemble classes, one per click (kept through click 5)
+\StateCell{0.482}{0.130}{protein_ligand.png}{Protein--ligand}{Abl kinase, DFG-in/out: PDB 1IEP, 2GQG}{1-5|handout:1-2}%
+\StateCell{0.736}{0.130}{cdr_loops.png}{Antibody CDR loops}{SPE7: PDB 1OAQ, 1OCW (James, \textit{et al.} 2003)}{2-5|handout:1-2}%
+\StateCell{0.482}{0.530}{idp.png}{Intrinsically disordered proteins}{$\alpha$-synuclein: PED00232 (Chen, \textit{et al.} 2021)}{3-5|handout:1-2}%
+\StateCell{0.736}{0.530}{trna.png}{tRNA tertiary structure}{tRNA$^\mathrm{Phe}$: PDB 1EHZ; A/T state, 5AFI}{4-5|handout:1-2}%
+
+% Clicks 6-9 right: Full-size unified Runs N' Poses / OpenBind-0 / IsoDDE benchmark
+\Pimg<6-|handout:3>{0.485}{0.132}{0.972}{0.830}{caltech_v6/rnp_overlay_v5.pdf}%
+\Pbox<6-|handout:3>{0.485}{0.842}{0.972}{0.935}[c]{\pptpt{15}Runs N' Poses: \v{S}krinjar, \textit{et al.} (2026); IsoDDE \& OpenBind (2026).}%
+
+\end{frame}

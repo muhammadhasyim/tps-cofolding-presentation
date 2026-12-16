@@ -1,0 +1,93 @@
+% Native Beamer TikZ port of Caltech Deck v6 `figures/slides-src/tps_crutch.tex`.
+% Parameterized by \TPSCrutchStage{1..4} so all PNG tiles embed only ONCE in the PDF.
+\definecolor{tcInk}{HTML}{1C1C1E}
+\definecolor{tcTealArrow}{HTML}{8AD4F0}
+\definecolor{tcTealLine}{HTML}{00A0DC}
+\definecolor{tcTealText}{HTML}{0A7FAD}
+\definecolor{tcTealHi}{HTML}{A6DBEE}
+\definecolor{tcLavLine}{HTML}{6B67EE}
+\definecolor{tcLavText}{HTML}{4D49C8}
+\definecolor{tcWedge}{HTML}{B4B3E9}
+\definecolor{tcTileOld}{HTML}{B8C0C4}
+\definecolor{tcTileNew}{HTML}{DDB53B}
+\definecolor{tcGoldText}{HTML}{8A6418}
+
+\newcommand{\tcBlockArrow}[4]{%
+  \fill[#4] (#1,#3-2.2) -- (#2-7,#3-2.2) -- (#2-7,#3-4.5) -- (#2,#3)
+    -- (#2-7,#3+4.5) -- (#2-7,#3+2.2) -- (#1,#3+2.2) -- cycle;}
+
+\newcommand{\tcTile}[5]{%
+  \begin{scope}
+    \clip (#1,#2-10.65) rectangle (#1+28.4,#2+10.65);
+    \node[anchor=north west,inner sep=0pt] at (#1,#2-10.65)
+      {\includegraphics[width=28.4pt,height=21.3pt]{caltech_v6/tps_crutch/#3.png}};
+  \end{scope}
+  \draw[#4,line width=#5] (#1,#2-10.65) rectangle (#1+28.4,#2+10.65);}
+
+\newcommand{\tcShoot}[5]{%
+  \pgfmathsetmacro{\tcSx}{36.816+#1*29.9+14.2}%
+  \pgfmathsetmacro{\tcSy}{#2+10.65}%
+  \pgfmathsetmacro{\tcTx}{36.816+#4*29.9-0.5}%
+  \draw[#5,line width=1.3pt,-{Stealth[length=3.4pt,width=3.4pt]}] (\tcSx,\tcSy) -- (\tcSx,#3) -- (\tcTx,#3);
+  \fill[#5,draw=white,line width=0.4pt] (\tcSx,\tcSy) circle (2.1);}
+
+\newcommand{\tcFeed}[1]{%
+  \draw[tcWedge,line width=2.2pt,-{Stealth[length=3.2pt,width=3.6pt]}] (197.0,#1) -- (186.016,#1);}
+
+\newcommand{\TPSCrutchStage}[1]{%
+\begin{tikzpicture}[x=1pt,y=-1pt,every node/.style={inner sep=0pt}]
+\useasboundingbox (0,0) rectangle (217.7,165.0);
+\setlength{\fboxsep}{0.9pt}\setlength{\fboxrule}{0pt}
+
+% Row 1: Diffusion model reverse SDE from Gaussian noise to target distribution (stage 1+)
+\node[font=\sffamily\fontsize{6.8}{8}\selectfont\bfseries,text=tcTealText,anchor=north west] at (0,0) {Diffusion model};
+\node[anchor=north west] at (0,24.338) {\reflectbox{\includegraphics[page=2,width=36.816pt]{caltech_v6/tang2026_blobs.pdf}}};
+\node[anchor=north west] at (184.816,20.433) {\reflectbox{\includegraphics[page=1,width=30.914pt]{caltech_v6/tang2026_blobs.pdf}}};
+
+\ifnum#1>1
+  \draw[tcWedge,line width=2.2pt] (197.0,57.5) -- (197.0,85.0);
+  \ifnum#1>2 \draw[tcWedge,line width=2.2pt] (197.0,85.0) -- (197.0,114.0);\fi
+  \ifnum#1>3 \draw[tcWedge,line width=2.2pt] (197.0,114.0) -- (197.0,143.0);\fi
+\fi
+
+\tcBlockArrow{0}{217.7}{16.5}{tcTealArrow}
+\node[draw=tcTealLine,line width=0.7pt,rounded corners=3.2pt,fill=white,inner sep=2.2pt,
+      font=\fontsize{7.8}{9.4}\selectfont,text=tcInk]
+  at (108.85,16.5) {$\mathrm{d}x=-g(t)^2\,\fcolorbox{tcTealHi}{tcTealHi}{$s_\theta(x,t)$}\,\mathrm{d}t+g(t)\,\mathrm{d}\bar w$};
+\node[font=\sffamily\fontsize{6.8}{8}\selectfont,text=tcTealText,anchor=south] at (108.85,6.9) {Score Function};
+
+\foreach \i in {0,...,4}{%
+  \pgfmathsetmacro{\tcXx}{36.816+\i*29.9}%
+  \pgfmathtruncatemacro{\tcNn}{4-\i}%
+  \tcTile{\tcXx}{40.5}{noise\tcNn}{tcTileOld}{0.45pt}}
+\node[font=\sffamily\fontsize{6.8}{8}\selectfont,text=tcTealText,anchor=north west] at (0,63.0) {Gaussian noise};
+\node[font=\sffamily\fontsize{6.8}{8}\selectfont,text=tcTealText,anchor=north,rotate=-90] at (216.7,96) {target distribution};
+
+% Rows 2-4: Progressive TPS shooting branches (stages 2, 3, 4)
+\ifnum#1>1
+  \node[font=\sffamily\fontsize{6.8}{8}\selectfont,text=tcGoldText,anchor=north west] at (84,63.0) {shooting move};
+  \ifnum#1>2 \tcShoot{1}{40.5}{85.0}{2}{tcLavLine!55}\else\tcShoot{1}{40.5}{85.0}{2}{tcTileNew}\fi
+  \ifnum#1=2 \def\tcBc{tcTileNew}\def\tcBw{1.0pt}\else\def\tcBc{tcTileOld}\def\tcBw{0.45pt}\fi
+  \tcTile{96.616}{85.0}{b2c2}{\tcBc}{\tcBw}
+  \tcTile{126.516}{85.0}{b2c3}{\tcBc}{\tcBw}
+  \tcTile{156.416}{85.0}{movie1}{\tcBc}{\tcBw}
+  \tcFeed{85.0}
+\fi
+
+\ifnum#1>2
+  \ifnum#1>3 \tcShoot{2}{85.0}{114.0}{3}{tcLavLine!55}\else\tcShoot{2}{85.0}{114.0}{3}{tcTileNew}\fi
+  \ifnum#1=3 \def\tcBc{tcTileNew}\def\tcBw{1.0pt}\else\def\tcBc{tcTileOld}\def\tcBw{0.45pt}\fi
+  \tcTile{126.516}{114.0}{b3c3}{\tcBc}{\tcBw}
+  \tcTile{156.416}{114.0}{movie2}{\tcBc}{\tcBw}
+  \tcFeed{114.0}
+\fi
+
+\ifnum#1>3
+  \tcShoot{3}{114.0}{143.0}{4}{tcTileNew}
+  \tcTile{156.416}{143.0}{movie3}{tcTileNew}{1.0pt}
+  \tcFeed{143.0}
+  \foreach \tcYy in {40.5,85.0,114.0}{%
+    \draw[tcLavLine,line width=0.9pt] (156.416,\tcYy-10.65) rectangle (184.816,\tcYy+10.65);}
+  \node[font=\sffamily\fontsize{6.8}{8}\selectfont,text=tcLavText,anchor=north east] at (217.7,155.25) {mimic biomolecular dynamics};
+\fi
+\end{tikzpicture}}
